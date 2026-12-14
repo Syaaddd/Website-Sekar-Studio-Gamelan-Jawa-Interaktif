@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/* Token: satu aksen (perunggu), sisanya neutral gelap. Nama token bahasa Indonesia. */
+@theme {
+  --color-tanah: #0c0a10;
+  --color-tanah-dua: #131017;
+  --color-asap: #1b1721;
+  --color-garis: #2b2532;
+  --color-teks: #f2ece1;
+  --color-teks-redup: #bca894;
+  --color-perunggu: #c98a3c;
+  --color-perunggu-muda: #e8b56a;
+  --color-perunggu-tua: #7c5420;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-tanah);
+    color: var(--color-teks);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  .lewati-ke-isi {
+    position: fixed;
+    z-index: 30;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: 6px;
+    background: var(--color-perunggu);
+    color: var(--color-tanah);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transform: translateY(-140%);
+    transition: transform 150ms ease-out;
+  }
+
+  .lewati-ke-isi:focus-visible {
+    transform: translateY(0);
+  }
+
+  /* Motif parang: tekstur "kelir" wayang, sangat samar. */
+  .kelir {
+    background-image: repeating-linear-gradient(
+      62deg,
+      color-mix(in oklab, var(--color-perunggu) 12%, transparent) 0 1px,
+      transparent 1px 22px
+    );
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-perunggu-muda);
+    outline-offset: 2px;
+  }
+
+  /* Border-radius vary by element role - NOT uniform */
+  .radius-input { border-radius: 10px; }
+  .radius-card { border-radius: 14px; }
+  .radius-button { border-radius: 8px; }
+  .radius-small { border-radius: 6px; }
+
+  /* Shadow tokens - layered shadows over flat borders */
+  .shadow-ambient {
+    box-shadow: 0 1px 3px 0 rgba(0,0,0,0.3), 0 0 0 1px rgba(242,236,225,0.03);
+  }
+  .shadow-elevated {
+    box-shadow: 0 4px 12px -4px rgba(0,0,0,0.4), 0 0 0 1px rgba(242,236,225,0.05);
+  }
+  .shadow-focal {
+    box-shadow: 0 8px 24px -8px rgba(201,138,60,0.25), 0 0 0 1px rgba(201,138,60,0.15);
+  }
+  .radius-input { border-radius: 10px; }
+  .radius-card { border-radius: 14px; }
+  .radius-button { border-radius: 8px; }
+  .radius-small { border-radius: 6px; }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-tanah-dua);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-garis);
+    border-radius: 999px;
+    border: 2px solid var(--color-tanah-dua);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-perunggu-tua);
+  }
+
+  /* Text selection */
+  ::selection {
+    background: color-mix(in oklab, var(--color-perunggu) 35%, transparent);
+    color: var(--color-teks);
+  }
+
+  /* Text wrap balance on headings */
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  .font-display {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Slider tempo */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--color-garis);
+  border-radius: 999px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 999px;
+  background: var(--color-perunggu-muda);
+}
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  background: var(--color-garis);
+  border-radius: 999px;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-perunggu-muda);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Utility: reduced motion manual class for JS */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+  :root {
+    --color-teks-redup: #d4c8b8;
+    --color-garis: #4a4052;
+  }
+}
