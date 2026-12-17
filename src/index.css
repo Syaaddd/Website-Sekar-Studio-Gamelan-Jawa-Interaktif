@@ -1,67 +1,104 @@
 @import "tailwindcss";
 
-/* Token: satu aksen (perunggu), sisanya neutral gelap. Nama token bahasa Indonesia. */
 @theme {
-  --color-tanah: #0c0a10;
-  --color-tanah-dua: #131017;
-  --color-asap: #1b1721;
-  --color-garis: #2b2532;
-  --color-teks: #f2ece1;
-  --color-teks-redup: #bca894;
-  --color-perunggu: #c98a3c;
-  --color-perunggu-muda: #e8b56a;
-  --color-perunggu-tua: #7c5420;
+  --color-tanah: var(--sekar-tanah);
+  --color-tanah-dua: var(--sekar-permukaan);
+  --color-asap: var(--sekar-ceruk);
+  --color-garis: var(--sekar-garis);
+  --color-teks: var(--sekar-teks);
+  --color-teks-redup: var(--sekar-redup);
+  --color-soga: var(--sekar-soga);
+  --color-soga-tekan: var(--sekar-soga-tekan);
+  --color-soga-lembut: var(--sekar-soga-lembut);
+  --color-di-soga: var(--sekar-di-soga);
+  --color-perunggu: var(--sekar-perunggu);
+  --color-perunggu-tepi: var(--sekar-perunggu-tepi);
+  --color-perunggu-teks: var(--sekar-perunggu-teks);
 
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  --font-mono: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+}
+
+:root,
+[data-tema="terang"] {
+  color-scheme: light;
+  --sekar-tanah: #f3f4f2;
+  --sekar-permukaan: #ffffff;
+  --sekar-ceruk: #e7e9e4;
+  --sekar-garis: #cbd0c8;
+  --sekar-teks: #151816;
+  --sekar-redup: #4b534d;
+  --sekar-soga: #9c2f23;
+  --sekar-soga-tekan: #7f241a;
+  --sekar-soga-lembut: #f7e9e7;
+  --sekar-di-soga: #ffffff;
+  --sekar-perunggu: #e5d5ad;
+  --sekar-perunggu-tepi: #9e7730;
+  --sekar-perunggu-teks: #382709;
+  --sekar-riak-grid: rgba(21, 24, 22, 0.11);
+  --sekar-riak-gatra: rgba(156, 47, 35, 0.34);
+  --sekar-riak-dasar: rgba(21, 24, 22, 0.24);
+  --sekar-riak-warna: 156, 47, 35;
+  --sekar-riak-aktif: rgba(156, 47, 35, 0.1);
+}
+
+[data-tema="gelap"] {
+  color-scheme: dark;
+  --sekar-tanah: #131514;
+  --sekar-permukaan: #1a1d1b;
+  --sekar-ceruk: #232724;
+  --sekar-garis: #353b37;
+  --sekar-teks: #eef0ed;
+  --sekar-redup: #b0b8b2;
+  --sekar-soga: #df6a56;
+  --sekar-soga-tekan: #ee8674;
+  --sekar-soga-lembut: rgba(223, 106, 86, 0.16);
+  --sekar-di-soga: #131514;
+  --sekar-perunggu: #3d311b;
+  --sekar-perunggu-tepi: #b88c42;
+  --sekar-perunggu-teks: #f8e8c3;
+  --sekar-riak-grid: rgba(238, 240, 237, 0.16);
+  --sekar-riak-gatra: rgba(223, 106, 86, 0.56);
+  --sekar-riak-dasar: rgba(238, 240, 237, 0.34);
+  --sekar-riak-warna: 235, 130, 112;
+  --sekar-riak-aktif: rgba(235, 130, 112, 0.18);
 }
 
 @layer base {
   html {
-    background: var(--color-tanah);
-    color: var(--color-teks);
-    color-scheme: dark;
+    background: var(--sekar-tanah);
+    color: var(--sekar-teks);
     -webkit-text-size-adjust: 100%;
   }
 
   body {
     font-family: var(--font-sans);
-    font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
 
   section[id] {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: 5rem;
   }
 
   .lewati-ke-isi {
     position: fixed;
-    z-index: 30;
-    top: 0.75rem;
+    z-index: 40;
+    top: -120px;
     left: 0.75rem;
-    padding: 0.6rem 0.85rem;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.9rem;
     border-radius: 6px;
-    background: var(--color-perunggu);
-    color: var(--color-tanah);
+    background: var(--sekar-soga);
+    color: var(--sekar-di-soga);
     font-size: 0.875rem;
     font-weight: 600;
-    transform: translateY(-140%);
-    transition: transform 150ms ease-out;
   }
 
   .lewati-ke-isi:focus-visible {
-    transform: translateY(0);
-  }
-
-  /* Motif parang: tekstur "kelir" wayang, sangat samar. */
-  .kelir {
-    background-image: repeating-linear-gradient(
-      62deg,
-      color-mix(in oklab, var(--color-perunggu) 12%, transparent) 0 1px,
-      transparent 1px 22px
-    );
+    top: 0.75rem;
   }
 
   button {
@@ -69,56 +106,19 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-perunggu-muda);
+    outline: 2px solid var(--sekar-soga);
     outline-offset: 2px;
   }
 
-  /* Border-radius vary by element role - NOT uniform */
-  .radius-input { border-radius: 10px; }
-  .radius-card { border-radius: 14px; }
-  .radius-button { border-radius: 8px; }
-  .radius-small { border-radius: 6px; }
-
-  /* Shadow tokens - layered shadows over flat borders */
-  .shadow-ambient {
-    box-shadow: 0 1px 3px 0 rgba(0,0,0,0.3), 0 0 0 1px rgba(242,236,225,0.03);
-  }
-  .shadow-elevated {
-    box-shadow: 0 4px 12px -4px rgba(0,0,0,0.4), 0 0 0 1px rgba(242,236,225,0.05);
-  }
-  .shadow-focal {
-    box-shadow: 0 8px 24px -8px rgba(201,138,60,0.25), 0 0 0 1px rgba(201,138,60,0.15);
-  }
-
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--color-tanah-dua);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-garis);
-    border-radius: 999px;
-    border: 2px solid var(--color-tanah-dua);
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-perunggu-tua);
-  }
-
-  /* Text selection */
-  ::selection {
-    background: color-mix(in oklab, var(--color-perunggu) 35%, transparent);
-    color: var(--color-teks);
-  }
-
-  /* Text wrap balance on headings */
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3 {
     text-wrap: balance;
   }
-  .font-display {
-    letter-spacing: -0.02em;
+
+  ::selection {
+    background: var(--sekar-soga-lembut);
+    color: var(--sekar-teks);
   }
 }
 
@@ -129,53 +129,42 @@ input[type="range"] {
   background: transparent;
 }
 input[type="range"]::-webkit-slider-runnable-track {
-  height: 4px;
-  background: var(--color-garis);
+  height: 5px;
+  background: var(--sekar-garis);
   border-radius: 999px;
 }
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
-  margin-top: -7px;
+  width: 20px;
+  height: 20px;
+  margin-top: -7.5px;
   border-radius: 999px;
-  background: var(--color-perunggu-muda);
+  border: 2px solid var(--sekar-permukaan);
+  background: var(--sekar-soga);
+  cursor: pointer;
 }
 input[type="range"]::-moz-range-track {
-  height: 4px;
-  background: var(--color-garis);
+  height: 5px;
+  background: var(--sekar-garis);
   border-radius: 999px;
 }
 input[type="range"]::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--sekar-permukaan);
   border-radius: 999px;
-  background: var(--color-perunggu-muda);
+  background: var(--sekar-soga);
+  cursor: pointer;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* Utility: reduced motion manual class for JS */
-.reduce-motion *,
-.reduce-motion *::before,
-.reduce-motion *::after {
-  animation-duration: 0.01ms !important;
-  transition-duration: 0.01ms !important;
-}
-
-/* High contrast mode support */
 @media (prefers-contrast: more) {
-  :root {
-    --color-teks-redup: #d4c8b8;
-    --color-garis: #4a4052;
+  [data-tema="terang"] {
+    --sekar-redup: #2d332f;
+    --sekar-garis: #8b9387;
+  }
+  [data-tema="gelap"] {
+    --sekar-redup: #d5dcd7;
+    --sekar-garis: #5c655f;
   }
 }

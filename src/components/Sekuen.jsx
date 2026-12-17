@@ -1,4 +1,5 @@
 import { LARAS, jumlahNada } from '../lib/nada.js'
+import Ruang from './Ruang.jsx'
 
 const BARIS = [
   { kunci: 'balungan', label: 'Balungan', singkat: 'BAL' },
@@ -6,6 +7,8 @@ const BARIS = [
   { kunci: 'gong', label: 'Gong', singkat: 'GNG' },
   { kunci: 'kendhang', label: 'Kendhang', singkat: 'KDH' },
 ]
+
+const GATRA_AWAL = [0, 4, 8, 12]
 
 export default function Sekuen({
   laras,
@@ -29,6 +32,8 @@ export default function Sekuen({
   onPreset,
   onAcak,
   onKosongkan,
+  riakRef,
+  tema,
 }) {
   const n = jumlahNada(laras)
   const nada = LARAS[laras].namaNada
@@ -41,32 +46,30 @@ export default function Sekuen({
   }
 
   return (
-    <section aria-labelledby="balungan-title" className="rounded-xl border border-garis bg-tanah-dua/60 p-4 sm:p-6 shadow-ambient">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="font-mono text-xs tracking-[0.14em] text-perunggu">Sekuen</p>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-teks-redup" role="status" aria-live="polite">
-            {main ? 'Sekuenser jalan. Ketuk sel untuk mengubah nada atau ketukan.' : 'Balungan berhenti. Ketuk tombol untuk mulai lagi.'}
+    <div className="rounded-xl border border-garis bg-tanah-dua p-4 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-garis pb-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setMain(!main)}
+            aria-pressed={main}
+            data-uji="tombol-main"
+            className={`min-h-11 rounded-lg px-5 text-sm font-semibold transition-[background-color,color,border-color] duration-150 ${
+              main
+                ? 'border border-soga bg-soga-lembut text-soga'
+                : 'bg-soga text-di-soga hover:bg-soga-tekan'
+            }`}
+          >
+            {main ? 'Hentikan' : 'Putar balungan'}
+          </button>
+
+          <p className="text-sm text-teks-redup" role="status" aria-live="polite">
+            {main ? 'Berjalan. Ketuk kotak untuk menyunting.' : 'Berhenti. Tekan Putar atau Spasi.'}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => setMain(!main)}
-          aria-pressed={main}
-          data-uji="tombol-main"
-          className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-[background-color,color,box-shadow] duration-150 ${
-            main
-              ? 'bg-perunggu/15 text-perunggu-muda shadow-[inset_0_0_0_1px_rgba(201,138,60,0.5)]'
-              : 'bg-perunggu text-tanah hover:bg-perunggu-muda'
-          }`}
-        >
-          {main ? 'Hentikan' : 'Putar'}
-        </button>
-      </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
         <label className="flex items-center gap-3">
-          <span className="font-mono text-[11px] tracking-wide text-teks-redup">Tempo</span>
+          <span className="text-sm font-medium text-teks-redup">Tempo</span>
           <input
             type="range"
             min="40"
@@ -75,100 +78,146 @@ export default function Sekuen({
             value={bpm}
             onChange={(e) => setBpm(Number(e.target.value))}
             aria-label="Tempo dalam ketukan per menit"
-            className="h-11 w-40"
+            className="h-11 w-32 sm:w-40"
           />
-          <output className="font-mono text-sm tabular-nums text-teks">{bpm}</output>
-          <span className="font-mono text-[11px] text-teks-redup">bpm</span>
+          <output className="w-16 font-mono text-sm font-semibold tabular-nums text-teks">
+            {bpm} bpm
+          </output>
         </label>
-
-        <div className="flex items-center gap-1 rounded-lg border border-garis p-1" role="group" aria-label="Pilih laras">
-          {['slendro', 'pelog'].map((kunci) => (
-            <button
-              key={kunci}
-              type="button"
-              onClick={() => setLaras(kunci)}
-              aria-pressed={laras === kunci}
-              data-uji={`laras-${kunci}`}
-              className={`min-h-11 rounded-md px-3 font-mono text-[11px] tracking-wide transition-colors duration-150 ${
-                laras === kunci ? 'bg-perunggu/20 text-perunggu-muda' : 'text-teks-redup hover:text-teks'
-              }`}
-            >
-              {kunci}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-1 rounded-lg border border-garis p-1" role="group" aria-label="Pilih instrumen balungan">
-          {['peking', 'saron', 'bonang'].map((kunci) => (
-            <button
-              key={kunci}
-              type="button"
-              onClick={() => setInstrumenBalungan(kunci)}
-              aria-pressed={instrumenBalungan === kunci}
-              data-uji={`bawa-${kunci}`}
-              className={`min-h-11 rounded-md px-3 font-mono text-[11px] tracking-wide transition-colors duration-150 ${
-                instrumenBalungan === kunci ? 'bg-perunggu/20 text-perunggu-muda' : 'text-teks-redup hover:text-teks'
-              }`}
-            >
-              {kunci}
-            </button>
-          ))}
-        </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-2">
-        <span className="font-mono text-[11px] tracking-wide text-teks-redup">Contoh</span>
-        {[
-          ['lancaran', 'Lancaran'],
-          ['ladrang', 'Ladrang'],
-          ['bubaran', 'Bubaran'],
-        ].map(([kunci, label]) => (
-          <button
-            key={kunci}
-            type="button"
-            onClick={() => onPreset(kunci)}
-            aria-pressed={presetAktif === kunci}
-            data-uji={`preset-${kunci}`}
-            className={`min-h-11 rounded-md border px-3 text-xs transition-colors duration-150 ${
-              presetAktif === kunci
-                ? 'border-perunggu-tua bg-perunggu/12 text-perunggu-muda'
-                : 'border-garis text-teks-redup hover:border-perunggu-tua hover:text-teks'
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-        <button
-          type="button"
-          onClick={onAcak}
-          data-uji="acak"
-          className="min-h-11 rounded-md border border-garis px-3 text-xs text-teks-redup transition-colors duration-150 hover:border-perunggu-tua hover:text-teks"
-        >
-          Acak nada
-        </button>
-        <button
-          type="button"
-          onClick={onKosongkan}
-          data-uji="kosongkan"
-          className="min-h-11 rounded-md border border-garis px-3 text-xs text-teks-redup transition-colors duration-150 hover:border-perunggu-tua hover:text-teks"
-        >
-          Kosongkan
-        </button>
-      </div>
-
-      <div className="mt-5 space-y-2 sm:space-y-[3px]" data-uji="kisi">
-        <div className="flex gap-[2px] sm:gap-[3px]">
-          <div className="w-[1.4rem] shrink-0 sm:w-[2.4rem]" aria-hidden="true" />
-          <div className="flex flex-1 flex-wrap gap-[2px] sm:gap-[3px]">
-            {Array.from({ length: 16 }, (_, i) => (
-              <div
-                key={i}
-                aria-hidden="true"
-                className={`basis-[calc((100%-14px)/8)] pb-1 text-center font-mono text-[10px] tabular-nums sm:basis-[calc((100%-45px)/16)] ${
-                  langkahAktif === i ? 'text-perunggu-muda' : i % 4 === 0 ? 'text-perunggu/70' : 'text-teks-redup/50'
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-1 rounded-lg border border-garis bg-asap p-1" role="group" aria-label="Pilih laras">
+            {[
+              ['slendro', 'Slendro'],
+              ['pelog', 'Pelog'],
+            ].map(([kunci, label]) => (
+              <button
+                key={kunci}
+                type="button"
+                onClick={() => setLaras(kunci)}
+                aria-pressed={laras === kunci}
+                data-uji={`laras-${kunci}`}
+                className={`min-h-11 rounded-md px-3.5 text-sm font-medium transition-[background-color,color] duration-150 ${
+                  laras === kunci
+                    ? 'bg-soga text-di-soga'
+                    : 'text-teks-redup hover:text-teks'
                 }`}
               >
-                {i + 1}
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-1 rounded-lg border border-garis bg-asap p-1" role="group" aria-label="Pilih instrumen pembawa balungan">
+            {[
+              ['peking', 'Peking'],
+              ['saron', 'Saron'],
+              ['bonang', 'Bonang'],
+            ].map(([kunci, label]) => (
+              <button
+                key={kunci}
+                type="button"
+                onClick={() => setInstrumenBalungan(kunci)}
+                aria-pressed={instrumenBalungan === kunci}
+                data-uji={`bawa-${kunci}`}
+                className={`min-h-11 rounded-md px-3 text-sm font-medium transition-[background-color,color] duration-150 ${
+                  instrumenBalungan === kunci
+                    ? 'bg-soga text-di-soga'
+                    : 'text-teks-redup hover:text-teks'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {[
+            ['lancaran', 'Lancaran'],
+            ['ladrang', 'Ladrang'],
+            ['bubaran', 'Bubaran'],
+          ].map(([kunci, label]) => (
+            <button
+              key={kunci}
+              type="button"
+              onClick={() => onPreset(kunci)}
+              aria-pressed={presetAktif === kunci}
+              data-uji={`preset-${kunci}`}
+              className={`min-h-11 rounded-lg border px-3 text-sm font-medium transition-[background-color,border-color,color] duration-150 ${
+                presetAktif === kunci
+                  ? 'border-soga bg-soga text-di-soga'
+                  : 'border-garis bg-tanah-dua text-teks hover:border-soga/60'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={onAcak}
+            data-uji="acak"
+            className="min-h-11 rounded-lg border border-garis bg-tanah-dua px-3 text-sm text-teks-redup transition-[border-color,color] duration-150 hover:border-soga/60 hover:text-teks"
+          >
+            Acak
+          </button>
+          <button
+            type="button"
+            onClick={onKosongkan}
+            data-uji="kosongkan"
+            className="min-h-11 rounded-lg border border-garis bg-tanah-dua px-3 text-sm text-teks-redup transition-[border-color,color] duration-150 hover:border-soga/60 hover:text-teks"
+          >
+            Kosongkan
+          </button>
+        </div>
+      </div>
+
+      <div className="mt-4 flex items-center gap-2">
+        <div className="w-8 shrink-0 text-[11px] font-medium text-teks-redup sm:w-20">
+          Riak
+        </div>
+        <div className="h-20 flex-1 overflow-hidden rounded-lg border border-garis bg-asap/70">
+          <Ruang
+            riakRef={riakRef}
+            langkahAktif={langkahAktif}
+            tema={tema}
+            balungan={balungan}
+            kempul={kempul}
+            gong={gong}
+            kendhang={kendhang}
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 space-y-2" data-uji="kisi">
+        <div className="flex items-end gap-2">
+          <div className="w-8 shrink-0 sm:w-20" aria-hidden="true" />
+          <div className="grid flex-1 grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-5">
+            {GATRA_AWAL.map((awal, gIdx) => (
+              <div key={awal} className="space-y-1">
+                <p className="text-[11px] font-medium text-teks-redup">Gatra {gIdx + 1}</p>
+                <div className="grid grid-cols-4 gap-1">
+                  {[0, 1, 2, 3].map((offset) => {
+                    const i = awal + offset
+                    return (
+                      <div
+                        key={i}
+                        aria-hidden="true"
+                        className={`text-center text-xs font-medium tabular-nums ${
+                          langkahAktif === i
+                            ? 'font-bold text-soga'
+                            : offset === 3
+                              ? 'text-teks'
+                              : 'text-teks-redup'
+                        }`}
+                      >
+                        {i + 1}
+                      </div>
+                    )
+                  })}
+                </div>
               </div>
             ))}
           </div>
@@ -177,52 +226,77 @@ export default function Sekuen({
         {BARIS.map((baris) => {
           const [isi, setNilai] = peta[baris.kunci]
           return (
-            <div key={baris.kunci} className="flex gap-[2px] sm:gap-[3px]">
-              <div className="flex w-[1.4rem] shrink-0 items-center sm:w-[2.4rem]">
-                <span className="hidden font-mono text-[10px] tracking-wide text-teks-redup sm:block">
-                  {baris.singkat}
-                </span>
-                <span className="font-mono text-[10px] tracking-wide text-teks-redup sm:hidden">
-                  {baris.singkat.slice(0, 1)}
-                </span>
+            <div key={baris.kunci} className="flex items-center gap-2">
+              <div className="w-8 shrink-0 sm:w-20">
+                <span className="hidden text-xs font-semibold text-teks sm:inline">{baris.label}</span>
+                <span className="text-xs font-semibold text-teks sm:hidden">{baris.singkat}</span>
               </div>
-              <div className="flex flex-1 flex-wrap gap-[2px] sm:gap-[3px]">
-                {Array.from({ length: 16 }, (_, i) => {
-                  const menyala = Boolean(isi[i])
-                  const derajat = isi[i]
-                  const label =
-                    baris.kunci === 'balungan'
-                      ? `Balungan langkah ${i + 1}: ${menyala ? `nada ${nada[derajat - 1]}` : 'kosong'}`
-                      : `${baris.label} langkah ${i + 1}: ${menyala ? 'menyala' : 'mati'}`
-                  return (
-                    <button
-                      key={i}
-                      type="button"
-                      aria-label={label}
-                      aria-pressed={baris.kunci === 'balungan' ? undefined : menyala}
-                      data-uji={`sel-${baris.kunci}-${i}`}
-                      onClick={() => {
-                        const baru = isi.slice()
-                        if (baris.kunci === 'balungan') baru[i] = (derajat + 1) % (n + 1)
-                        else baru[i] = menyala ? 0 : 1
-                        setNilai(baru)
-                      }}
-                      className={`h-11 basis-[calc((100%-14px)/8)] rounded-[5px] border font-mono text-[11px] tabular-nums transition-[background-color,border-color,color] duration-150 sm:basis-[calc((100%-45px)/16)] ${
-                        langkahAktif === i ? 'border-perunggu/60' : 'border-garis/70'
-                      } ${
+
+              <div className="grid flex-1 grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-5">
+                {GATRA_AWAL.map((awal) => (
+                  <div key={awal} className="grid grid-cols-4 gap-1">
+                    {[0, 1, 2, 3].map((offset) => {
+                      const i = awal + offset
+                      const menyala = Boolean(isi[i])
+                      const derajat = isi[i]
+                      const label =
+                        baris.kunci === 'balungan'
+                          ? `Balungan langkah ${i + 1}: ${menyala ? `nada ${nada[derajat - 1]}` : 'kosong'}`
+                          : `${baris.label} langkah ${i + 1}: ${menyala ? 'menyala' : 'mati'}`
+                      const simbol =
                         baris.kunci === 'balungan'
                           ? menyala
-                            ? 'bg-perunggu/30 text-perunggu-muda'
-                            : 'bg-asap/60 text-teks-redup/40 hover:bg-asap'
-                          : menyala
-                            ? 'bg-perunggu/15 text-perunggu-muda'
-                            : 'bg-asap/40 text-teks-redup/30 hover:bg-asap'
-                      }`}
-                    >
-                      {baris.kunci === 'balungan' ? (menyala ? nada[derajat - 1] : '·') : menyala ? '●' : '·'}
-                    </button>
-                  )
-                })}
+                            ? nada[derajat - 1]
+                            : '·'
+                          : baris.kunci === 'gong'
+                            ? menyala
+                              ? '◯'
+                              : '·'
+                            : baris.kunci === 'kempul'
+                              ? menyala
+                                ? '◡'
+                                : '·'
+                              : menyala
+                                ? '◆'
+                                : '·'
+
+                      return (
+                        <button
+                          key={i}
+                          type="button"
+                          aria-label={label}
+                          aria-pressed={baris.kunci === 'balungan' ? undefined : menyala}
+                          data-uji={`sel-${baris.kunci}-${i}`}
+                          onClick={() => {
+                            const baru = isi.slice()
+                            if (baris.kunci === 'balungan') baru[i] = (derajat + 1) % (n + 1)
+                            else baru[i] = menyala ? 0 : 1
+                            setNilai(baru)
+                          }}
+                          className={`h-11 rounded-md border font-semibold tabular-nums transition-[background-color,border-color,color] duration-100 ${
+                            baris.kunci === 'balungan' ? 'text-sm' : 'text-base leading-none'
+                          } ${
+                            langkahAktif === i
+                              ? 'border-soga ring-1 ring-soga'
+                              : offset === 3
+                                ? 'border-garis'
+                                : 'border-garis/80'
+                          } ${
+                            baris.kunci === 'balungan'
+                              ? menyala
+                                ? 'bg-perunggu text-perunggu-teks hover:border-soga'
+                                : 'bg-asap text-teks hover:bg-tanah'
+                              : menyala
+                                ? 'bg-soga-lembut text-soga hover:border-soga'
+                                : 'bg-asap/85 text-teks-redup hover:bg-tanah'
+                          }`}
+                        >
+                          {simbol}
+                        </button>
+                      )
+                    })}
+                  </div>
+                ))}
               </div>
             </div>
           )
@@ -230,9 +304,8 @@ export default function Sekuen({
       </div>
 
       <p className="mt-4 text-xs leading-relaxed text-teks-redup">
-        Gong menutup satu putaran, kempul menandai tengah kalimat, kendhang menjaga tempo. Nada balungan
-        dimainkan oleh instrumen yang dipilih di atas.
+        Tiap 4 ketukan membentuk satu gatra. Simbol kepatihan: ◡ kempul, ◯ gong, ◆ kendhang.
       </p>
-    </section>
+    </div>
   )
 }

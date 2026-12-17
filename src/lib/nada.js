@@ -38,7 +38,7 @@ export const INSTRUMEN = {
     bobot: [1, 0.45, 0.2, 0.1],
     desah: 0.5,
     redam: 2.4,
-    peran: 'Bilah perunggu berpencon; pembawa balungan.',
+    peran: 'Bilah perunggu tanpa pencon; pembawa melodi balungan.',
   },
   bonang: {
     nama: 'Bonang',

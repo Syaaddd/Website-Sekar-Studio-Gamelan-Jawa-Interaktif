@@ -1,13 +1,10 @@
-import { INSTRUMEN, LARAS, hz, jumlahNada } from '../lib/nada.js'
+import { INSTRUMEN, LARAS, NADA_DASAR, hz, jumlahNada } from '../lib/nada.js'
 
-// Bentuk pad mengikuti bentuk asli instrumennya, bukan satu bentuk seragam:
-// bilah = balok memanjang (makin tinggi nadanya makin sempit), pencon = bulatan,
-// gong = bulatan besar berbenjol pusat, kendhang = tabung kulit.
 const BENTUK = {
   peking: 'bilah',
   saron: 'bilah',
-  bonang: 'pencon',
-  kempul: 'pencon',
+  bonang: 'bonang',
+  kempul: 'kempul',
   gong: 'gong',
   kendhang: 'kendhang',
 }
@@ -20,108 +17,150 @@ export default function Papan({ laras, instrumen, setInstrumen, onTabuh, kilat }
   const bentuk = BENTUK[instrumen]
   const info = INSTRUMEN[instrumen]
 
-  return (
-    <section aria-labelledby="tabuh-title" className="grid gap-6 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-10">
-      <div>
-        <p className="font-mono text-xs tracking-[0.14em] text-perunggu">Instrumen</p>
-        <p className="mt-2 text-sm leading-relaxed text-teks-redup">
-          Pilih instrumen, lalu ketuk bilah atau penconnya. Tombol angka 1 sampai {n} di papan tik juga bisa.
-        </p>
-        <div className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-1">
-          {URUTAN.map((kunci) => {
-            const aktif = kunci === instrumen
-            return (
-              <button
-                key={kunci}
-                type="button"
-                onClick={() => setInstrumen(kunci)}
-                aria-pressed={aktif}
-                data-uji={`pilih-${kunci}`}
-                className={`min-h-11 rounded-lg border px-3 py-2 text-left transition-[background-color,border-color,color] duration-150 ${
-                  aktif
-                    ? 'border-perunggu-tua bg-perunggu/12 text-teks'
-                    : 'border-garis bg-tanah-dua text-teks-redup hover:border-perunggu-tua hover:text-teks'
-                }`}
-              >
-                <span className="block text-sm font-medium">{INSTRUMEN[kunci].nama}</span>
-                <span className="mt-0.5 block text-[11px] leading-snug text-teks-redup/80">
-                  {INSTRUMEN[kunci].peran.split(';')[0]}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-      </div>
+  const renderTombol = (i, ekstraKelas = '', gayaInline = undefined) => {
+    const aktifKilat = kilat && kilat.jenis === instrumen && kilat.derajat === i
+    const frekuensi = Math.round(hz(i, laras, NADA_DASAR, info.oktaf))
+    const label = `Tabuh ${info.nama} nada ${nada[i]} (${frekuensi} Hz)`
 
-      <div className="rounded-2xl border border-garis bg-tanah-dua/70 p-4 sm:p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <p className="font-display text-lg">{info.nama}</p>
-          <p className="font-mono text-[11px] tracking-wide text-teks-redup">
-            {laras === 'slendro' ? 'slendro' : 'pelog'} - {n} nada
-          </p>
-        </div>
+    const warnaPad = aktifKilat
+      ? 'border-soga bg-soga text-di-soga shadow-sm'
+      : 'border-perunggu-tepi/70 bg-perunggu text-perunggu-teks hover:border-soga'
 
-        <div
-          className={`mt-5 flex items-end gap-2 sm:gap-3 ${bentuk === 'bilah' ? '' : 'flex-wrap'}`}
-          data-uji="pad"
+    return (
+      <button
+        key={i}
+        type="button"
+        onClick={() => onTabuh(instrumen, i)}
+        aria-label={label}
+        data-uji={`pad-${i}`}
+        style={gayaInline}
+        className={`relative flex cursor-pointer flex-col items-center justify-center border transition-[background-color,border-color,color,box-shadow] duration-100 ${warnaPad} ${ekstraKelas}`}
+      >
+        {(bentuk === 'bonang' || bentuk === 'kempul' || bentuk === 'gong') && (
+          <span
+            aria-hidden="true"
+            className={`mb-1 block rounded-full border ${
+              bentuk === 'gong' ? 'h-4 w-4' : 'h-2.5 w-2.5'
+            } ${aktifKilat ? 'border-di-soga bg-di-soga/30' : 'border-perunggu-teks/55 bg-perunggu-teks/15'}`}
+          />
+        )}
+        <span className="text-base font-bold tabular-nums leading-none">{nada[i]}</span>
+        <span
+          className={`mt-1 font-mono text-[11px] tabular-nums leading-none ${
+            aktifKilat ? 'text-di-soga/90' : 'text-perunggu-teks/80'
+          }`}
         >
-          {Array.from({ length: n }, (_, i) => {
-            const aktifKilat = kilat && kilat.jenis === instrumen && kilat.derajat === i
-            const dasar = `group relative cursor-pointer border transition-[transform,box-shadow,border-color,background-color] duration-150 active:translate-y-[2px] ${
-              aktifKilat
-                ? 'border-perunggu-muda bg-perunggu/25 shadow-[0_0_0_1px_rgba(232,181,106,0.45),0_10px_30px_-12px_rgba(232,181,106,0.7)]'
-                : 'border-garis bg-asap/80 hover:border-perunggu-tua'
-            }`
-            const isi = (
-              <>
-                <span className="block font-mono text-sm text-perunggu-muda">{nada[i]}</span>
-                <span className="mt-1 block font-mono text-[10px] text-teks-redup">
-                  {Math.round(hz(i, laras, 220, info.oktaf))} Hz
-                </span>
-              </>
-            )
-            const label = `Tabuh ${info.nama} nada ${nada[i]}`
+          {frekuensi} Hz
+        </span>
+      </button>
+    )
+  }
 
-            if (bentuk === 'bilah' || bentuk === 'kendhang') {
-              const lebar = bentuk === 'bilah' ? Math.max(46, 100 - i * 8) : 74
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => onTabuh(instrumen, i)}
-                  aria-label={label}
-                  data-uji={`pad-${i}`}
-                  style={{ flexGrow: lebar, flexBasis: 0 }}
-                  className={`${dasar} flex h-24 flex-col items-center justify-end pb-3 ${bentuk === 'kendhang' ? 'rounded-t-2xl rounded-b-md' : 'rounded-md'}`}
-                >
-                  {isi}
-                </button>
-              )
-            }
+  const barisAtas = Math.ceil(n / 2)
 
-            const ukuran = bentuk === 'gong' ? 'h-28 w-28 sm:h-32 sm:w-32' : 'h-20 w-20 sm:h-24 sm:w-24'
-            return (
-              <button
-                key={i}
-                type="button"
-                onClick={() => onTabuh(instrumen, i)}
-                aria-label={label}
-                data-uji={`pad-${i}`}
-                className={`${dasar} ${ukuran} flex flex-col items-center justify-center rounded-full`}
-              >
-                {bentuk === 'gong' && (
-                  <span className="mb-1 block h-3 w-3 rounded-full border border-perunggu-tua" aria-hidden="true" />
-                )}
-                {isi}
-              </button>
-            )
-          })}
+  return (
+    <div className="rounded-xl border border-garis bg-tanah-dua p-4 sm:p-5">
+      <div
+        className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap"
+        role="tablist"
+        aria-label="Pilih instrumen gamelan"
+      >
+        {URUTAN.map((kunci) => {
+          const aktif = kunci === instrumen
+          return (
+            <button
+              key={kunci}
+              type="button"
+              role="tab"
+              aria-selected={aktif}
+              onClick={() => setInstrumen(kunci)}
+              data-uji={`pilih-${kunci}`}
+              className={`min-h-11 rounded-lg border px-3.5 py-2 text-sm font-medium transition-[background-color,border-color,color] duration-150 ${
+                aktif
+                  ? 'border-soga bg-soga text-di-soga'
+                  : 'border-garis bg-asap text-teks hover:border-soga/60'
+              }`}
+            >
+              {INSTRUMEN[kunci].nama}
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-t border-garis pt-4">
+        <div>
+          <p className="text-base font-semibold text-teks">{info.nama}</p>
+          <p className="mt-0.5 text-sm text-teks-redup">{info.peran}</p>
         </div>
-
-        <p className="mt-5 text-xs leading-relaxed text-teks-redup">
-          Nada dihitung dari tinggi dasar 220 Hz lalu digeser sesuai jarak cents laras {LARAS[laras].nama}.
+        <p className="text-xs font-medium text-teks-redup tabular-nums">
+          Laras {LARAS[laras].nama}, {n} nada, tombol 1 sampai {n}
         </p>
       </div>
-    </section>
+
+      <div
+        className="mt-4 rounded-lg border border-garis bg-asap p-3 sm:p-4"
+        data-uji="pad"
+      >
+        {bentuk === 'bilah' && (
+          <div className="grid grid-cols-3 gap-2 sm:flex sm:items-end sm:gap-2.5">
+            {Array.from({ length: n }, (_, i) => {
+              const lebar = Math.max(48, 100 - i * 8)
+              const tinggiKelas =
+                i === 0 ? 'h-22 sm:h-28' : i === 1 ? 'h-22 sm:h-26' : i === 2 ? 'h-22 sm:h-24' : 'h-22'
+              return renderTombol(i, `${tinggiKelas} rounded-md`, {
+                flexGrow: lebar,
+                flexBasis: 0,
+              })
+            })}
+          </div>
+        )}
+
+        {bentuk === 'bonang' && (
+          <div className="space-y-3">
+            <div className="flex flex-wrap justify-center gap-3">
+              {Array.from({ length: barisAtas }, (_, i) =>
+                renderTombol(i, 'h-20 w-20 rounded-full sm:h-22 sm:w-22'),
+              )}
+            </div>
+            <div className="flex flex-wrap justify-center gap-3">
+              {Array.from({ length: n - barisAtas }, (_, idx) =>
+                renderTombol(barisAtas + idx, 'h-20 w-20 rounded-full sm:h-22 sm:w-22'),
+              )}
+            </div>
+          </div>
+        )}
+
+        {bentuk === 'kempul' && (
+          <div className="border-t-4 border-perunggu-tepi/70 pt-3">
+            <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
+              {Array.from({ length: n }, (_, i) =>
+                renderTombol(i, 'h-22 w-22 rounded-full sm:h-24 sm:w-24'),
+              )}
+            </div>
+          </div>
+        )}
+
+        {bentuk === 'gong' && (
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            {Array.from({ length: n }, (_, i) =>
+              renderTombol(
+                i,
+                i === 0
+                  ? 'h-32 w-32 rounded-full sm:h-36 sm:w-36'
+                  : 'h-24 w-24 rounded-full sm:h-26 sm:w-26',
+              ),
+            )}
+          </div>
+        )}
+
+        {bentuk === 'kendhang' && (
+          <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-3">
+            {Array.from({ length: n }, (_, i) =>
+              renderTombol(i, 'h-22 min-w-[5.25rem] rounded-2xl px-3'),
+            )}
+          </div>
+        )}
+      </div>
+    </div>
   )
 }
