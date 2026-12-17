@@ -89,10 +89,6 @@
   .shadow-focal {
     box-shadow: 0 8px 24px -8px rgba(201,138,60,0.25), 0 0 0 1px rgba(201,138,60,0.15);
   }
-  .radius-input { border-radius: 10px; }
-  .radius-card { border-radius: 14px; }
-  .radius-button { border-radius: 8px; }
-  .radius-small { border-radius: 6px; }
 
   /* Custom scrollbar */
   ::-webkit-scrollbar {

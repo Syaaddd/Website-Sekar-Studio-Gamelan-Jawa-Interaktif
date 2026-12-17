@@ -175,8 +175,7 @@ export default function Sekuen({
         </div>
 
         {BARIS.map((baris) => {
-          const isi = isiBaris[baris.kunci]
-          const [, setNilai] = peta[baris.kunci]
+          const [isi, setNilai] = peta[baris.kunci]
           return (
             <div key={baris.kunci} className="flex gap-[2px] sm:gap-[3px]">
               <div className="flex w-[1.4rem] shrink-0 items-center sm:w-[2.4rem]">
@@ -204,8 +203,8 @@ export default function Sekuen({
                       data-uji={`sel-${baris.kunci}-${i}`}
                       onClick={() => {
                         const baru = isi.slice()
-                        if (baris.kunci === 'balungan') baru[i] = putarNada(derajat)
-                        else baru[i] = !menyala
+                        if (baris.kunci === 'balungan') baru[i] = (derajat + 1) % (n + 1)
+                        else baru[i] = menyala ? 0 : 1
                         setNilai(baru)
                       }}
                       className={`h-11 basis-[calc((100%-14px)/8)] rounded-[5px] border font-mono text-[11px] tabular-nums transition-[background-color,border-color,color] duration-150 sm:basis-[calc((100%-45px)/16)] ${
