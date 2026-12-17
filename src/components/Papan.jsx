@@ -59,7 +59,7 @@ export default function Papan({ laras, instrumen, setInstrumen, onTabuh, kilat }
   const barisAtas = Math.ceil(n / 2)
 
   return (
-    <div className="rounded-xl border border-garis bg-tanah-dua p-4 sm:p-5">
+    <div className="space-y-4">
       <div
         className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap"
         role="tablist"
@@ -75,10 +75,10 @@ export default function Papan({ laras, instrumen, setInstrumen, onTabuh, kilat }
               aria-selected={aktif}
               onClick={() => setInstrumen(kunci)}
               data-uji={`pilih-${kunci}`}
-              className={`min-h-11 rounded-lg border px-3.5 py-2 text-sm font-medium transition-[background-color,border-color,color] duration-150 ${
+              className={`min-h-11 rounded-md border px-3.5 py-2 text-sm font-medium transition-[background-color,border-color,color] duration-150 ${
                 aktif
                   ? 'border-soga bg-soga text-di-soga'
-                  : 'border-garis bg-asap text-teks hover:border-soga/60'
+                  : 'border-garis bg-tanah-dua text-teks hover:border-soga/60'
               }`}
             >
               {INSTRUMEN[kunci].nama}
@@ -87,20 +87,21 @@ export default function Papan({ laras, instrumen, setInstrumen, onTabuh, kilat }
         })}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-t border-garis pt-4">
-        <div>
-          <p className="text-base font-semibold text-teks">{info.nama}</p>
-          <p className="mt-0.5 text-sm text-teks-redup">{info.peran}</p>
+      <div className="rounded-lg border border-garis bg-tanah-dua p-4 sm:p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4">
+          <div>
+            <p className="text-base font-semibold text-teks">{info.nama}</p>
+            <p className="mt-0.5 text-sm text-teks-redup">{info.peran}</p>
+          </div>
+          <p className="font-mono text-xs font-medium text-teks-redup tabular-nums">
+            Laras {LARAS[laras].nama} / {n} nada / tombol 1..{n}
+          </p>
         </div>
-        <p className="text-xs font-medium text-teks-redup tabular-nums">
-          Laras {LARAS[laras].nama}, {n} nada, tombol 1 sampai {n}
-        </p>
-      </div>
 
-      <div
-        className="mt-4 rounded-lg border border-garis bg-asap p-3 sm:p-4"
-        data-uji="pad"
-      >
+        <div
+          className="rounded-md border border-garis bg-asap p-3 sm:p-4"
+          data-uji="pad"
+        >
         {bentuk === 'bilah' && (
           <div className="grid grid-cols-3 gap-2 sm:flex sm:items-end sm:gap-2.5">
             {Array.from({ length: n }, (_, i) => {
@@ -156,10 +157,11 @@ export default function Papan({ laras, instrumen, setInstrumen, onTabuh, kilat }
         {bentuk === 'kendhang' && (
           <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-3">
             {Array.from({ length: n }, (_, i) =>
-              renderTombol(i, 'h-22 min-w-[5.25rem] rounded-2xl px-3'),
+              renderTombol(i, 'h-22 min-w-[5.25rem] rounded-xl px-3'),
             )}
           </div>
         )}
+        </div>
       </div>
     </div>
   )

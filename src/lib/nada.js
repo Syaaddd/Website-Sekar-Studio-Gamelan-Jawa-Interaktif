@@ -7,13 +7,13 @@ export const OKTAF_CENTS = 1200
 export const LARAS = {
   slendro: {
     nama: 'Slendro',
-    catatan: 'Lima nada nyaris rata dalam satu oktaf. Dipakai untuk suasana tenang dan gembira.',
+    catatan: 'Lima nada berjarak rapat antara 231 hingga 245 cents dalam satu oktaf.',
     cents: [0, 231, 474, 717, 955],
     namaNada: ['1', '2', '3', '5', '6'],
   },
   pelog: {
     nama: 'Pelog',
-    catatan: 'Tujuh nada dengan jarak tidak rata; nada 4 dan 7 berjarak lebar.',
+    catatan: 'Tujuh nada berjarak tidak rata; selang paling lebar jatuh menjelang nada 4 dan 7.',
     cents: [0, 120, 258, 539, 675, 785, 942],
     namaNada: ['1', '2', '3', '4', '5', '6', '7'],
   },

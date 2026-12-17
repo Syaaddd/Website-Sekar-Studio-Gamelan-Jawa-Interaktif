@@ -46,7 +46,7 @@ export default function Sekuen({
   }
 
   return (
-    <div className="rounded-xl border border-garis bg-tanah-dua p-4 sm:p-5">
+    <div className="rounded-lg border border-garis bg-tanah-dua p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-garis pb-4">
         <div className="flex flex-wrap items-center gap-3">
           <button
@@ -54,7 +54,7 @@ export default function Sekuen({
             onClick={() => setMain(!main)}
             aria-pressed={main}
             data-uji="tombol-main"
-            className={`min-h-11 rounded-lg px-5 text-sm font-semibold transition-[background-color,color,border-color] duration-150 ${
+            className={`min-h-11 rounded-md px-5 text-sm font-semibold transition-[background-color,color,border-color] duration-150 ${
               main
                 ? 'border border-soga bg-soga-lembut text-soga'
                 : 'bg-soga text-di-soga hover:bg-soga-tekan'
@@ -63,8 +63,12 @@ export default function Sekuen({
             {main ? 'Hentikan' : 'Putar balungan'}
           </button>
 
-          <p className="text-sm text-teks-redup" role="status" aria-live="polite">
-            {main ? 'Berjalan. Ketuk kotak untuk menyunting.' : 'Berhenti. Tekan Putar atau Spasi.'}
+          <p className="font-mono text-xs text-teks-redup tabular-nums" role="status" aria-live="polite">
+            {main && langkahAktif >= 0
+              ? `Ketukan ${langkahAktif + 1}/16`
+              : main
+                ? 'Berjalan'
+                : 'Siap (Spasi)'}
           </p>
         </div>
 
@@ -304,7 +308,7 @@ export default function Sekuen({
       </div>
 
       <p className="mt-4 text-xs leading-relaxed text-teks-redup">
-        Tiap 4 ketukan membentuk satu gatra. Simbol kepatihan: ◡ kempul, ◯ gong, ◆ kendhang.
+        Ketuk angka untuk mengubah nada. Simbol: ◡ kempul, ◯ gong, ◆ kendhang.
       </p>
     </div>
   )

@@ -69,7 +69,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-tema', tema)
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', tema === 'gelap' ? '#131514' : '#F3F4F2')
+    if (meta) meta.setAttribute('content', tema === 'gelap' ? '#141210' : '#F5F1E8')
     window.localStorage.setItem('sekar-tema', tema)
   }, [tema])
 
@@ -304,14 +304,14 @@ export default function App() {
         </div>
       </header>
 
-      <main id="isi" tabIndex="-1" className="mx-auto max-w-5xl space-y-8 px-4 py-7 pb-14 sm:space-y-10 sm:px-6 sm:py-8">
-        <section className="flex flex-col gap-4 border-b border-garis pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <main id="isi" tabIndex="-1" className="mx-auto max-w-5xl space-y-9 px-4 py-7 pb-14 sm:space-y-12 sm:px-6 sm:py-9">
+        <section className="flex flex-col gap-5 border-b border-garis pb-7 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <h1 className="text-2xl font-bold tracking-[-0.025em] text-teks sm:text-4xl">
-              Studio gamelan Jawa di peramban
+            <h1 className="text-3xl font-bold tracking-[-0.02em] text-teks sm:text-4xl">
+              Meja tabuh dan sekuenser gamelan
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-teks-redup sm:text-base">
-              Tabuh enam instrumen sintesis Web Audio dan susun balungan enam belas ketukan dalam laras slendro atau pelog.
+            <p className="mt-2.5 text-sm leading-relaxed text-teks-redup sm:text-base">
+              Bunyikan enam instrumen sintesis atau susun satu putaran balungan dalam laras slendro dan pelog.
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-2.5">
@@ -319,26 +319,26 @@ export default function App() {
               type="button"
               onClick={mulaiTabuh}
               data-uji="mulai-tabuh"
-              className="min-h-11 rounded-lg bg-soga px-5 text-sm font-semibold text-di-soga transition-colors duration-150 hover:bg-soga-tekan"
+              className="min-h-11 rounded-md bg-soga px-5 text-sm font-semibold text-di-soga transition-colors duration-150 hover:bg-soga-tekan"
             >
               Ketuk gong
             </button>
             <a
               href="#balungan"
-              className="inline-flex min-h-11 items-center rounded-lg border border-garis bg-tanah-dua px-4 text-sm font-medium text-teks transition-colors duration-150 hover:border-soga"
+              className="inline-flex min-h-11 items-center rounded-md border border-garis bg-tanah-dua px-4 text-sm font-medium text-teks transition-colors duration-150 hover:border-soga"
             >
-              Ke balungan
+              Buka balungan
             </a>
           </div>
         </section>
 
-        <section id="tabuh" aria-labelledby="tabuh-title" className="space-y-4">
+        <section id="tabuh" aria-labelledby="tabuh-title" className="space-y-4 border-l-2 border-soga pl-4 sm:pl-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="tabuh-title" className="text-xl font-bold tracking-[-0.02em] sm:text-2xl">
+            <h2 id="tabuh-title" className="text-2xl font-bold tracking-[-0.015em]">
               Meja tabuh
             </h2>
             <p className="text-sm text-teks-redup">
-              Tekan bilah atau angka 1 sampai {n} di papan tik.
+              Ketuk bilah atau tekan 1 sampai {n} di papan tik.
             </p>
           </div>
           <Papan
@@ -352,11 +352,11 @@ export default function App() {
 
         <section id="balungan" aria-labelledby="balungan-title" className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="balungan-title" className="text-xl font-bold tracking-[-0.02em] sm:text-2xl">
+            <h2 id="balungan-title" className="text-2xl font-bold tracking-[-0.015em]">
               Balungan 16 langkah
             </h2>
             <p className="text-sm text-teks-redup">
-              Ketuk angka nada untuk menaikkan derajat, ketuk baris bawah untuk ketukan pengiring.
+              Empat gatra pengiring dengan kepatihan kempul, gong, dan kendhang.
             </p>
           </div>
           <Sekuen
@@ -388,24 +388,24 @@ export default function App() {
 
         <section id="tentang" aria-labelledby="tentang-title" className="grid gap-8 border-t border-garis pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
           <div className="space-y-4">
-            <h2 id="tentang-title" className="text-xl font-bold tracking-[-0.02em] sm:text-2xl">
-              Tentang laras dan sintesis
+            <h2 id="tentang-title" className="text-2xl font-bold tracking-[-0.015em]">
+              Catatan laras dan sintesis
             </h2>
             <p className="max-w-2xl text-sm leading-relaxed text-teks-redup">
-              Gamelan Jawa tidak memakai tangga nada rata dua belas. Slendro membagi satu oktaf menjadi lima nada berjarak hampir merata, sedangkan pelog memakai tujuh nada dengan selang lebar di nada empat dan tujuh. Karena itu dua perangkat gamelan dapat memiliki rasa tala yang sedikit berbeda.
+              Gamelan Jawa tidak memakai jarak rata dua belas seperti piano. Slendro membagi oktaf jadi lima langkah yang hampir setara, berkisar 231 sampai 245 cents. Pelog lain lagi. Tujuh tingkatnya melompat lebar menjelang nada 4 dan 7, jadi sepasang perangkat gamelan sering membawa rasa tala yang agak berbeda walau memakai nama laras yang sama.
             </p>
             <p className="max-w-2xl text-sm leading-relaxed text-teks-redup">
-              Setiap nada pada studio ini dihitung berdasarkan jarak cents dari tinggi dasar {NADA_DASAR} Hz lalu disintesis dari beberapa parsial tak harmonis supaya menyerupai bilah serta pencon perunggu. Kempul dan gong dialirkan ke ruang gema buatan berdurasi 2,6 detik tanpa berkas audio eksternal.
+              Semua bunyi lahir langsung di peramban tanpa berkas rekaman. Untuk bilah perunggu dan pencon, osilator sinus menumpuk parsial tak harmonis di atas patokan {NADA_DASAR} Hz, lalu derau pita sempit meniru sentuhan pemukul yang singkat. Kendang memakai sapuan frekuensi membran yang jatuh cepat dalam 120 milidetik, dan seluruh keluaran berbagi ruang gema konvolusi 2,6 detik plus penekan dinamik -14 dB.
             </p>
           </div>
 
-          <aside className="rounded-xl border border-garis bg-tanah-dua p-4 sm:p-5">
+          <aside className="rounded-lg border border-garis bg-tanah-dua p-4 sm:p-5">
             <div className="flex items-baseline justify-between gap-2">
-              <h3 className="text-base font-bold text-teks">
+              <h3 className="text-lg font-bold text-teks">
                 Skala {infoLaras.nama}
               </h3>
-              <span className="text-xs font-medium text-teks-redup tabular-nums">
-                {n} nada dalam 1200 cents
+              <span className="font-mono text-xs font-medium text-teks-redup tabular-nums">
+                {n} nada / 1200 cents
               </span>
             </div>
             <p className="mt-1 text-xs leading-relaxed text-teks-redup">{infoLaras.catatan}</p>
@@ -418,7 +418,7 @@ export default function App() {
                     style={{ left: `${(c / OKTAF_CENTS) * 100}%` }}
                     className="absolute top-0 bottom-0 flex -translate-x-1/2 items-center"
                   >
-                    <span className="rounded bg-soga px-1.5 text-[10px] font-bold text-di-soga tabular-nums">
+                    <span className="rounded bg-soga px-1.5 font-mono text-[10px] font-semibold text-di-soga tabular-nums">
                       {infoLaras.namaNada[idx]}
                     </span>
                   </span>
@@ -438,15 +438,15 @@ export default function App() {
             </dl>
 
             <p className="mt-3 text-xs leading-relaxed text-teks-redup">
-              Angka ini pendekatan umum penalaan Jawa; total jarak satu oktaf genap 1200 cents.
+              Angka ini pendekatan penalaan Jawa dengan total jarak satu oktaf genap 1200 cents.
             </p>
           </aside>
         </section>
       </main>
 
       <footer className="border-t border-garis bg-tanah-dua">
-        <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-6 text-xs text-teks-redup sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>Sekar membunyikan nada lewat Web Audio langsung di perangkat ini.</p>
+        <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-5 text-xs text-teks-redup sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p>Tanpa berkas audio eksternal; sintesis berjalan langsung di Web Audio.</p>
           <p className="tabular-nums">
             Pintasan: angka 1 sampai {n} menabuh bilah, Spasi memutar atau menghentikan balungan.
           </p>

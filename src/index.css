@@ -15,51 +15,52 @@
   --color-perunggu-tepi: var(--sekar-perunggu-tepi);
   --color-perunggu-teks: var(--sekar-perunggu-teks);
 
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
 }
 
 :root,
 [data-tema="terang"] {
   color-scheme: light;
-  --sekar-tanah: #f3f4f2;
-  --sekar-permukaan: #ffffff;
-  --sekar-ceruk: #e7e9e4;
-  --sekar-garis: #cbd0c8;
-  --sekar-teks: #151816;
-  --sekar-redup: #4b534d;
-  --sekar-soga: #9c2f23;
-  --sekar-soga-tekan: #7f241a;
-  --sekar-soga-lembut: #f7e9e7;
-  --sekar-di-soga: #ffffff;
-  --sekar-perunggu: #e5d5ad;
-  --sekar-perunggu-tepi: #9e7730;
-  --sekar-perunggu-teks: #382709;
-  --sekar-riak-grid: rgba(21, 24, 22, 0.11);
-  --sekar-riak-gatra: rgba(156, 47, 35, 0.34);
-  --sekar-riak-dasar: rgba(21, 24, 22, 0.24);
-  --sekar-riak-warna: 156, 47, 35;
-  --sekar-riak-aktif: rgba(156, 47, 35, 0.1);
+  --sekar-tanah: #f5f1e8;
+  --sekar-permukaan: #fcfbf7;
+  --sekar-ceruk: #e9e3d6;
+  --sekar-garis: #cec6b6;
+  --sekar-teks: #1e1a15;
+  --sekar-redup: #574e44;
+  --sekar-soga: #8e291f;
+  --sekar-soga-tekan: #732018;
+  --sekar-soga-lembut: #f5e5e2;
+  --sekar-di-soga: #fcfbf7;
+  --sekar-perunggu: #dfd0aa;
+  --sekar-perunggu-tepi: #8f6b29;
+  --sekar-perunggu-teks: #352408;
+  --sekar-riak-grid: rgba(30, 26, 21, 0.12);
+  --sekar-riak-gatra: rgba(142, 41, 31, 0.36);
+  --sekar-riak-dasar: rgba(30, 26, 21, 0.25);
+  --sekar-riak-warna: 142, 41, 31;
+  --sekar-riak-aktif: rgba(142, 41, 31, 0.11);
 }
 
 [data-tema="gelap"] {
   color-scheme: dark;
-  --sekar-tanah: #131514;
-  --sekar-permukaan: #1a1d1b;
-  --sekar-ceruk: #232724;
-  --sekar-garis: #353b37;
-  --sekar-teks: #eef0ed;
-  --sekar-redup: #b0b8b2;
-  --sekar-soga: #df6a56;
-  --sekar-soga-tekan: #ee8674;
-  --sekar-soga-lembut: rgba(223, 106, 86, 0.16);
-  --sekar-di-soga: #131514;
-  --sekar-perunggu: #3d311b;
+  --sekar-tanah: #141210;
+  --sekar-permukaan: #1c1916;
+  --sekar-ceruk: #26221d;
+  --sekar-garis: #3b342b;
+  --sekar-teks: #f2ede2;
+  --sekar-redup: #b7aea0;
+  --sekar-soga: #df6b55;
+  --sekar-soga-tekan: #ee8672;
+  --sekar-soga-lembut: rgba(223, 107, 85, 0.16);
+  --sekar-di-soga: #141210;
+  --sekar-perunggu: #3c301b;
   --sekar-perunggu-tepi: #b88c42;
   --sekar-perunggu-teks: #f8e8c3;
-  --sekar-riak-grid: rgba(238, 240, 237, 0.16);
-  --sekar-riak-gatra: rgba(223, 106, 86, 0.56);
-  --sekar-riak-dasar: rgba(238, 240, 237, 0.34);
+  --sekar-riak-grid: rgba(242, 237, 226, 0.16);
+  --sekar-riak-gatra: rgba(223, 107, 85, 0.56);
+  --sekar-riak-dasar: rgba(242, 237, 226, 0.34);
   --sekar-riak-warna: 235, 130, 112;
   --sekar-riak-aktif: rgba(235, 130, 112, 0.18);
 }
@@ -113,6 +114,7 @@
   h1,
   h2,
   h3 {
+    font-family: var(--font-display);
     text-wrap: balance;
   }
 
@@ -160,11 +162,11 @@ input[type="range"]::-moz-range-thumb {
 
 @media (prefers-contrast: more) {
   [data-tema="terang"] {
-    --sekar-redup: #2d332f;
-    --sekar-garis: #8b9387;
+    --sekar-redup: #2c2721;
+    --sekar-garis: #8b8273;
   }
   [data-tema="gelap"] {
-    --sekar-redup: #d5dcd7;
-    --sekar-garis: #5c655f;
+    --sekar-redup: #dcd5c9;
+    --sekar-garis: #6a6054;
   }
 }
