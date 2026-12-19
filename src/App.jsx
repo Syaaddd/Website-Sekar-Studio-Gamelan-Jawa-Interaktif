@@ -364,7 +364,6 @@ export default function App() {
         <section id="tabuh" aria-labelledby="tabuh-title" className="space-y-5 border-t border-garis pt-8 sm:pt-10">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
             <div className="space-y-2.5">
-              <p className="label">01 — Tabuh</p>
               <h2 id="tabuh-title" className="text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">
                 Meja tabuh
               </h2>
@@ -385,7 +384,6 @@ export default function App() {
         <section id="balungan" aria-labelledby="balungan-title" className="space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
             <div className="space-y-2.5">
-              <p className="label">02 — Sekuenser</p>
               <h2 id="balungan-title" className="text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">
                 Balungan 16 langkah
               </h2>
@@ -424,7 +422,6 @@ export default function App() {
         <section id="tentang" aria-labelledby="tentang-title" className="grid gap-8 border-t border-garis pt-8 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] lg:gap-12">
           <div className="space-y-4">
             <div className="space-y-2.5">
-              <p className="label">03 — Catatan</p>
               <h2 id="tentang-title" className="text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">
                 Laras dan sintesis
               </h2>
