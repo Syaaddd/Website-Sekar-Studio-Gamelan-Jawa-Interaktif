@@ -34,7 +34,7 @@ export default function Papan({ laras, instrumen, setInstrumen, onTabuh, kilat }
         aria-label={label}
         data-uji={`pad-${i}`}
         style={gayaInline}
-        className={`relative flex cursor-pointer flex-col items-center justify-center border transition-[background-color,border-color,color,box-shadow] duration-100 ${warnaPad} ${ekstraKelas}`}
+        className={`relative flex cursor-pointer flex-col items-center justify-center border transition-[background-color,border-color,color,box-shadow,transform] duration-100 active:translate-y-px ${warnaPad} ${ekstraKelas}`}
       >
         {(bentuk === 'bonang' || bentuk === 'kempul' || bentuk === 'gong') && (
           <span
@@ -61,8 +61,8 @@ export default function Papan({ laras, instrumen, setInstrumen, onTabuh, kilat }
   return (
     <div className="space-y-4">
       <div
-        className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap"
-        role="tablist"
+        className="grid grid-cols-3 gap-x-1 border-b border-garis sm:flex sm:flex-wrap"
+        role="group"
         aria-label="Pilih instrumen gamelan"
       >
         {URUTAN.map((kunci) => {
@@ -71,14 +71,13 @@ export default function Papan({ laras, instrumen, setInstrumen, onTabuh, kilat }
             <button
               key={kunci}
               type="button"
-              role="tab"
-              aria-selected={aktif}
+              aria-pressed={aktif}
               onClick={() => setInstrumen(kunci)}
               data-uji={`pilih-${kunci}`}
-              className={`min-h-11 rounded-md border px-3.5 py-2 text-sm font-medium transition-[background-color,border-color,color] duration-150 ${
+              className={`-mb-px min-h-11 border-b-2 px-3 pb-3 pt-2 text-sm transition-[color,border-color] duration-150 ${
                 aktif
-                  ? 'border-soga bg-soga text-di-soga'
-                  : 'border-garis bg-tanah-dua text-teks hover:border-soga/60'
+                  ? 'border-soga font-semibold text-teks'
+                  : 'border-transparent font-medium text-teks-redup hover:text-teks'
               }`}
             >
               {INSTRUMEN[kunci].nama}
@@ -87,19 +86,19 @@ export default function Papan({ laras, instrumen, setInstrumen, onTabuh, kilat }
         })}
       </div>
 
-      <div className="rounded-lg border border-garis bg-tanah-dua p-4 sm:p-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4">
+      <div className="rounded-2xl border border-garis bg-tanah-dua p-4 sm:p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-5">
           <div>
-            <p className="text-base font-semibold text-teks">{info.nama}</p>
+            <p className="text-lg font-semibold tracking-[-0.01em] text-teks">{info.nama}</p>
             <p className="mt-0.5 text-sm text-teks-redup">{info.peran}</p>
           </div>
           <p className="font-mono text-xs font-medium text-teks-redup tabular-nums">
-            Laras {LARAS[laras].nama} / {n} nada / tombol 1..{n}
+            Laras {LARAS[laras].nama} / {n} nada / papan tik 1–{n}
           </p>
         </div>
 
         <div
-          className="rounded-md border border-garis bg-asap p-3 sm:p-4"
+          className="rounded-xl border border-garis/70 bg-asap p-3 sm:p-5"
           data-uji="pad"
         >
         {bentuk === 'bilah' && (

@@ -53,7 +53,7 @@
   --sekar-redup: #b7aea0;
   --sekar-soga: #df6b55;
   --sekar-soga-tekan: #ee8672;
-  --sekar-soga-lembut: rgba(223, 107, 85, 0.16);
+  --sekar-soga-lembut: rgba(223, 107, 85, 0.12);
   --sekar-di-soga: #141210;
   --sekar-perunggu: #3c301b;
   --sekar-perunggu-tepi: #b88c42;
@@ -121,6 +121,43 @@
   ::selection {
     background: var(--sekar-soga-lembut);
     color: var(--sekar-teks);
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    color: var(--sekar-soga);
+  }
+
+  .masuk {
+    animation: sekar-naik 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--jeda, 0) * 80ms);
+  }
+
+  @keyframes sekar-naik {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masuk {
+    animation: none;
   }
 }
 

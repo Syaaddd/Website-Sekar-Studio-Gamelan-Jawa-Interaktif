@@ -14,22 +14,17 @@ Website Sekar adalah studio gamelan Jawa interaktif yang membawakan enam instrum
 - **Visual riak**: Canvas audio-reaktif dengan dua lapisan gradien, mask transparan, inner ring aktif saat `sisa>0.3 && kuat>0.6`
 - **Reduced motion**: Canvas berjalan 4 FPS (`setTimeout 250ms`), CSS `scroll-behavior: smooth` dinonaktifkan saat pengurangan gerak
 
-**Toko Visual & Toke**
+**Token Visual**
 
-- Font display: Fraunces; Fontsans: Plus Jakarta Sans; Font mono: JetBrains Mono
-- Palet warna (token):
-  - `tanah`: `#0c0a10`
-  - `tanah-dua`: `#131017`
-  - `asap`: `#1b1721`
-  - `garis`: `#2b2532`
-  - `teks`: `#f2ece1`
-  - `teks-redup`: `#bca894`
-  - `perunggu`: `#c98a3c`
-  - `perunggu-muda`: `#e8b56a`
-- Komponen utama: `#atas` (wrapper), `main#isi`, `section[id]` dengan `scroll-margin-top: 5.5rem`
-- Skip-link: `href="#isi"` dari header ke main
+- Font display: Newsreader; font sans: IBM Plex Sans; font mono: IBM Plex Mono (Google Fonts, `display=swap`)
+- Palet terang (`[data-tema="terang"]`): `tanah` `#f5f1e8`, `tanah-dua` `#fcfbf7`, `asap` `#e9e3d6`, `garis` `#cec6b6`, `teks` `#1e1a15`, `teks-redup` `#574e44`, `soga` `#8e291f`, `soga-tekan` `#732018`, `soga-lembut` `#f5e5e2`, `di-soga` `#fcfbf7`, `perunggu` `#dfd0aa`, `perunggu-tepi` `#8f6b29`, `perunggu-teks` `#352408`
+- Palet gelap (`[data-tema="gelap"]`): `tanah` `#141210`, `tanah-dua` `#1c1916`, `asap` `#26221d`, `garis` `#3b342b`, `teks` `#f2ede2`, `teks-redup` `#b7aea0`, `soga` `#df6b55`, `soga-tekan` `#ee8672`, `soga-lembut` `rgba(223,107,85,.12)`, `di-soga` `#141210`, `perunggu` `#3c301b`, `perunggu-tepi` `#b88c42`, `perunggu-teks` `#f8e8c3`
+- Token riak canvas: `--sekar-riak-grid`, `-gatra`, `-dasar`, `-warna`, `-aktif` per tema
+- Komponen utama: `#atas` (wrapper), `main#isi`, `section[id]` dengan `scroll-margin-top: 5rem`
+- Skip-link: `.lewati-ke-isi` menuju `#isi`
 - Logo: `href="#atas"`
-- Heading per section: "Pilih instrumen, ketuk bilahnya" (Tabuh), "Susun nada dan ketukan per langkah" (Balungan)
+- Heading per section: "Meja tabuh", "Balungan 16 langkah", "Laras dan sintesis"
+- Kontras terukur (WCAG 2.2 AA): teks/tanah 15,4:1; redup/asap 6,4:1; soga/tanah 7,5:1; gelap soga/soga-lembut 4,55:1
 
 **Aksesibilitas**
 

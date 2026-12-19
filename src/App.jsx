@@ -264,8 +264,8 @@ export default function App() {
         Lewati navigasi
       </a>
 
-      <header className="sticky top-0 z-20 border-b border-garis bg-tanah-dua">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+      <header className="sticky top-0 z-20 border-b border-garis bg-tanah-dua/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           <a href="#atas" className="inline-flex min-h-11 items-center gap-2.5 pr-2">
             <svg viewBox="0 0 32 32" className="h-6 w-6 shrink-0" aria-hidden="true">
               <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-soga" />
@@ -304,41 +304,73 @@ export default function App() {
         </div>
       </header>
 
-      <main id="isi" tabIndex="-1" className="mx-auto max-w-5xl space-y-9 px-4 py-7 pb-14 sm:space-y-12 sm:px-6 sm:py-9">
-        <section className="flex flex-col gap-5 border-b border-garis pb-7 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <h1 className="text-3xl font-bold tracking-[-0.02em] text-teks sm:text-4xl">
-              Meja tabuh dan sekuenser gamelan
+      <main id="isi" tabIndex="-1" className="mx-auto max-w-6xl space-y-14 px-4 pb-16 pt-2 sm:space-y-20 sm:px-6">
+        <section aria-labelledby="judul-utama" className="pb-1 pt-10 sm:pt-16">
+          <p className="label masuk">Studio gamelan · Web Audio</p>
+          <div className="mt-5 grid gap-7 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-end lg:gap-12">
+            <h1
+              id="judul-utama"
+              className="masuk max-w-4xl text-[clamp(2.6rem,7.4vw,5.25rem)] font-semibold leading-[0.94] tracking-[-0.035em]"
+              style={{ '--jeda': 1 }}
+            >
+              Meja tabuh dan <em className="font-normal italic text-soga">sekuenser</em> gamelan
             </h1>
-            <p className="mt-2.5 text-sm leading-relaxed text-teks-redup sm:text-base">
-              Bunyikan enam instrumen sintesis atau susun satu putaran balungan dalam laras slendro dan pelog.
-            </p>
+            <div className="masuk space-y-5 lg:pb-1.5" style={{ '--jeda': 2 }}>
+              <p className="max-w-[26rem] text-[0.975rem] leading-relaxed text-teks-redup">
+                Bunyikan enam instrumen sintesis atau susun satu putaran balungan dalam laras slendro dan pelog.
+              </p>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={mulaiTabuh}
+                  data-uji="mulai-tabuh"
+                  className="min-h-11 rounded-full bg-soga px-6 text-sm font-semibold text-di-soga transition-[background-color,transform] duration-150 hover:bg-soga-tekan active:translate-y-px"
+                >
+                  Ketuk gong
+                </button>
+                <a
+                  href="#balungan"
+                  className="inline-flex min-h-11 items-center rounded-full border border-garis px-5 text-sm font-medium text-teks transition-colors duration-150 hover:border-soga"
+                >
+                  Susun balungan
+                </a>
+              </div>
+            </div>
           </div>
-          <div className="flex shrink-0 items-center gap-2.5">
-            <button
-              type="button"
-              onClick={mulaiTabuh}
-              data-uji="mulai-tabuh"
-              className="min-h-11 rounded-md bg-soga px-5 text-sm font-semibold text-di-soga transition-colors duration-150 hover:bg-soga-tekan"
-            >
-              Ketuk gong
-            </button>
-            <a
-              href="#balungan"
-              className="inline-flex min-h-11 items-center rounded-md border border-garis bg-tanah-dua px-4 text-sm font-medium text-teks transition-colors duration-150 hover:border-soga"
-            >
-              Buka balungan
-            </a>
-          </div>
-        </section>
 
-        <section id="tabuh" aria-labelledby="tabuh-title" className="space-y-4 border-l-2 border-soga pl-4 sm:pl-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="tabuh-title" className="text-2xl font-bold tracking-[-0.015em]">
-              Meja tabuh
-            </h2>
-            <p className="text-sm text-teks-redup">
-              Ketuk bilah atau tekan 1 sampai {n} di papan tik.
+          <dl
+            className="masuk mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-garis bg-garis sm:mt-12 sm:grid-cols-4"
+            style={{ '--jeda': 3 }}
+          >
+            {[
+              ['Instrumen', '6', 'peking sampai kendhang'],
+              ['Langkah', '16', 'empat gatra'],
+              ['Laras', '2', 'slendro dan pelog'],
+              ['Berkas audio', '0', 'disintesis langsung'],
+            ].map(([istilah, nilai, catatan]) => (
+              <div key={istilah} className="bg-tanah-dua px-4 py-4 sm:px-5 sm:py-5">
+                <dt className="font-mono text-[11px] font-medium tracking-[0.12em] text-teks-redup">{istilah}</dt>
+                <dd className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span className="text-[1.6rem] font-semibold leading-none tracking-[-0.02em] tabular-nums">
+                    {nilai}
+                  </span>
+                  <span className="text-xs leading-snug text-teks-redup">{catatan}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+              </section>
+
+        <section id="tabuh" aria-labelledby="tabuh-title" className="space-y-5 border-t border-garis pt-8 sm:pt-10">
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+            <div className="space-y-2.5">
+              <p className="label">01 — Tabuh</p>
+              <h2 id="tabuh-title" className="text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">
+                Meja tabuh
+              </h2>
+            </div>
+            <p className="max-w-xs text-sm leading-relaxed text-teks-redup">
+              Ketuk bilah, atau tekan angka 1–{n} untuk bilah dari kiri.
             </p>
           </div>
           <Papan
@@ -350,12 +382,15 @@ export default function App() {
           />
         </section>
 
-        <section id="balungan" aria-labelledby="balungan-title" className="space-y-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="balungan-title" className="text-2xl font-bold tracking-[-0.015em]">
-              Balungan 16 langkah
-            </h2>
-            <p className="text-sm text-teks-redup">
+        <section id="balungan" aria-labelledby="balungan-title" className="space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+            <div className="space-y-2.5">
+              <p className="label">02 — Sekuenser</p>
+              <h2 id="balungan-title" className="text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">
+                Balungan 16 langkah
+              </h2>
+            </div>
+            <p className="max-w-xs text-sm leading-relaxed text-teks-redup">
               Empat gatra pengiring dengan kepatihan kempul, gong, dan kendhang.
             </p>
           </div>
@@ -386,11 +421,14 @@ export default function App() {
           />
         </section>
 
-        <section id="tentang" aria-labelledby="tentang-title" className="grid gap-8 border-t border-garis pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+        <section id="tentang" aria-labelledby="tentang-title" className="grid gap-8 border-t border-garis pt-8 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] lg:gap-12">
           <div className="space-y-4">
-            <h2 id="tentang-title" className="text-2xl font-bold tracking-[-0.015em]">
-              Catatan laras dan sintesis
-            </h2>
+            <div className="space-y-2.5">
+              <p className="label">03 — Catatan</p>
+              <h2 id="tentang-title" className="text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">
+                Laras dan sintesis
+              </h2>
+            </div>
             <p className="max-w-2xl text-sm leading-relaxed text-teks-redup">
               Gamelan Jawa tidak memakai jarak rata dua belas seperti piano. Slendro membagi oktaf jadi lima langkah yang hampir setara, berkisar 231 sampai 245 cents. Pelog lain lagi. Tujuh tingkatnya melompat lebar menjelang nada 4 dan 7, jadi sepasang perangkat gamelan sering membawa rasa tala yang agak berbeda walau memakai nama laras yang sama.
             </p>
@@ -399,9 +437,9 @@ export default function App() {
             </p>
           </div>
 
-          <aside className="rounded-lg border border-garis bg-tanah-dua p-4 sm:p-5">
+          <aside className="h-fit rounded-2xl border border-garis bg-tanah-dua p-5 sm:p-6">
             <div className="flex items-baseline justify-between gap-2">
-              <h3 className="text-lg font-bold text-teks">
+              <h3 className="text-xl font-semibold tracking-[-0.015em] text-teks">
                 Skala {infoLaras.nama}
               </h3>
               <span className="font-mono text-xs font-medium text-teks-redup tabular-nums">
@@ -410,7 +448,7 @@ export default function App() {
             </div>
             <p className="mt-1 text-xs leading-relaxed text-teks-redup">{infoLaras.catatan}</p>
 
-            <div className="mt-4 rounded border border-garis bg-asap px-3 py-1" aria-hidden="true">
+            <div className="mt-5 rounded-xl border border-garis bg-asap px-3 py-2" aria-hidden="true">
               <div className="relative h-5">
                 {infoLaras.cents.map((c, idx) => (
                   <span
@@ -421,6 +459,19 @@ export default function App() {
                     <span className="rounded bg-soga px-1.5 font-mono text-[10px] font-semibold text-di-soga tabular-nums">
                       {infoLaras.namaNada[idx]}
                     </span>
+                  </span>
+                ))}
+              </div>
+              <div className="relative mt-2 h-4 border-t border-garis/80">
+                {[0, 600, 1200].map((c) => (
+                  <span
+                    key={c}
+                    style={{ left: `${(c / OKTAF_CENTS) * 100}%` }}
+                    className={`absolute top-1 font-mono text-[10px] leading-none text-teks-redup tabular-nums ${
+                      c === 0 ? '' : c === 1200 ? '-translate-x-full' : '-translate-x-1/2'
+                    }`}
+                  >
+                    {c}
                   </span>
                 ))}
               </div>
@@ -439,15 +490,16 @@ export default function App() {
 
             <p className="mt-3 text-xs leading-relaxed text-teks-redup">
               Angka ini pendekatan penalaan Jawa dengan total jarak satu oktaf genap 1200 cents.
+              Nomor nada mengikuti penamaan Jawa, jadi slendro melompati 4.
             </p>
           </aside>
         </section>
       </main>
 
       <footer className="border-t border-garis bg-tanah-dua">
-        <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-5 text-xs text-teks-redup sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-teks-redup sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>Tanpa berkas audio eksternal; sintesis berjalan langsung di Web Audio.</p>
-          <p className="tabular-nums">
+          <p className="font-mono text-[11px] tabular-nums">
             Pintasan: angka 1 sampai {n} menabuh bilah, Spasi memutar atau menghentikan balungan.
           </p>
         </div>

@@ -46,24 +46,41 @@ export default function Sekuen({
   }
 
   return (
-    <div className="rounded-lg border border-garis bg-tanah-dua p-4 sm:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-garis pb-4">
+    <div className="rounded-2xl border border-garis bg-tanah-dua p-4 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-b border-garis pb-5">
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => setMain(!main)}
             aria-pressed={main}
             data-uji="tombol-main"
-            className={`min-h-11 rounded-md px-5 text-sm font-semibold transition-[background-color,color,border-color] duration-150 ${
+            className={`inline-flex min-h-11 items-center gap-2.5 rounded-full border px-5 text-sm font-semibold transition-[background-color,color,border-color,transform] duration-150 active:translate-y-px ${
               main
-                ? 'border border-soga bg-soga-lembut text-soga'
-                : 'bg-soga text-di-soga hover:bg-soga-tekan'
+                ? 'border-soga bg-soga-lembut text-soga'
+                : 'border-transparent bg-soga text-di-soga hover:bg-soga-tekan'
             }`}
           >
+            <svg viewBox="0 0 12 12" className="h-3 w-3 shrink-0" aria-hidden="true">
+              {main ? (
+                <rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="currentColor" />
+              ) : (
+                <path d="M2.5 1.2 10.5 6l-8 4.8z" fill="currentColor" />
+              )}
+            </svg>
             {main ? 'Hentikan' : 'Putar balungan'}
           </button>
 
-          <p className="font-mono text-xs text-teks-redup tabular-nums" role="status" aria-live="polite">
+          <p
+            className="font-mono text-[11px] text-teks-redup tabular-nums"
+            role="status"
+            aria-live="polite"
+          >
+            <span
+              className={`mr-2 inline-block h-1.5 w-1.5 rounded-full align-middle ${
+                main ? 'bg-soga' : 'bg-garis'
+              }`}
+              aria-hidden="true"
+            />
             {main && langkahAktif >= 0
               ? `Ketukan ${langkahAktif + 1}/16`
               : main
@@ -90,91 +107,101 @@ export default function Sekuen({
         </label>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1 rounded-lg border border-garis bg-asap p-1" role="group" aria-label="Pilih laras">
-            {[
-              ['slendro', 'Slendro'],
-              ['pelog', 'Pelog'],
-            ].map(([kunci, label]) => (
-              <button
-                key={kunci}
-                type="button"
-                onClick={() => setLaras(kunci)}
-                aria-pressed={laras === kunci}
-                data-uji={`laras-${kunci}`}
-                className={`min-h-11 rounded-md px-3.5 text-sm font-medium transition-[background-color,color] duration-150 ${
-                  laras === kunci
-                    ? 'bg-soga text-di-soga'
-                    : 'text-teks-redup hover:text-teks'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className="flex items-center gap-2.5">
+            <span className="font-mono text-[11px] text-teks-redup">Laras</span>
+            <div className="flex items-center gap-1 rounded-full border border-garis bg-asap p-1" role="group" aria-label="Pilih laras">
+              {[
+                ['slendro', 'Slendro'],
+                ['pelog', 'Pelog'],
+              ].map(([kunci, label]) => (
+                <button
+                  key={kunci}
+                  type="button"
+                  onClick={() => setLaras(kunci)}
+                  aria-pressed={laras === kunci}
+                  data-uji={`laras-${kunci}`}
+                  className={`min-h-11 rounded-full px-4 text-sm font-medium transition-[background-color,color] duration-150 ${
+                    laras === kunci
+                      ? 'bg-soga text-di-soga'
+                      : 'text-teks-redup hover:text-teks'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="flex items-center gap-1 rounded-lg border border-garis bg-asap p-1" role="group" aria-label="Pilih instrumen pembawa balungan">
-            {[
-              ['peking', 'Peking'],
-              ['saron', 'Saron'],
-              ['bonang', 'Bonang'],
-            ].map(([kunci, label]) => (
-              <button
-                key={kunci}
-                type="button"
-                onClick={() => setInstrumenBalungan(kunci)}
-                aria-pressed={instrumenBalungan === kunci}
-                data-uji={`bawa-${kunci}`}
-                className={`min-h-11 rounded-md px-3 text-sm font-medium transition-[background-color,color] duration-150 ${
-                  instrumenBalungan === kunci
-                    ? 'bg-soga text-di-soga'
-                    : 'text-teks-redup hover:text-teks'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+          <div className="flex items-center gap-2.5">
+            <span className="font-mono text-[11px] text-teks-redup">Pembawa</span>
+            <div className="flex items-center gap-1 rounded-full border border-garis bg-asap p-1" role="group" aria-label="Pilih instrumen pembawa balungan">
+              {[
+                ['peking', 'Peking'],
+                ['saron', 'Saron'],
+                ['bonang', 'Bonang'],
+              ].map(([kunci, label]) => (
+                <button
+                  key={kunci}
+                  type="button"
+                  onClick={() => setInstrumenBalungan(kunci)}
+                  aria-pressed={instrumenBalungan === kunci}
+                  data-uji={`bawa-${kunci}`}
+                  className={`min-h-11 rounded-full px-3.5 text-sm font-medium transition-[background-color,color] duration-150 ${
+                    instrumenBalungan === kunci
+                      ? 'bg-soga text-di-soga'
+                      : 'text-teks-redup hover:text-teks'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {[
-            ['lancaran', 'Lancaran'],
-            ['ladrang', 'Ladrang'],
-            ['bubaran', 'Bubaran'],
-          ].map(([kunci, label]) => (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {[
+              ['lancaran', 'Lancaran'],
+              ['ladrang', 'Ladrang'],
+              ['bubaran', 'Bubaran'],
+            ].map(([kunci, label]) => (
+              <button
+                key={kunci}
+                type="button"
+                onClick={() => onPreset(kunci)}
+                aria-pressed={presetAktif === kunci}
+                data-uji={`preset-${kunci}`}
+                className={`min-h-11 rounded-full border px-4 text-sm font-medium transition-[background-color,border-color,color] duration-150 ${
+                  presetAktif === kunci
+                    ? 'border-soga bg-soga text-di-soga'
+                    : 'border-garis bg-tanah-dua text-teks hover:border-soga/60'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-2 border-garis pl-1 sm:border-l sm:pl-3">
             <button
-              key={kunci}
               type="button"
-              onClick={() => onPreset(kunci)}
-              aria-pressed={presetAktif === kunci}
-              data-uji={`preset-${kunci}`}
-              className={`min-h-11 rounded-lg border px-3 text-sm font-medium transition-[background-color,border-color,color] duration-150 ${
-                presetAktif === kunci
-                  ? 'border-soga bg-soga text-di-soga'
-                  : 'border-garis bg-tanah-dua text-teks hover:border-soga/60'
-              }`}
+              onClick={onAcak}
+              data-uji="acak"
+              className="min-h-11 rounded-full border border-garis bg-tanah-dua px-4 text-sm text-teks-redup transition-[border-color,color] duration-150 hover:border-soga/60 hover:text-teks"
             >
-              {label}
+              Acak
             </button>
-          ))}
-          <button
-            type="button"
-            onClick={onAcak}
-            data-uji="acak"
-            className="min-h-11 rounded-lg border border-garis bg-tanah-dua px-3 text-sm text-teks-redup transition-[border-color,color] duration-150 hover:border-soga/60 hover:text-teks"
-          >
-            Acak
-          </button>
-          <button
-            type="button"
-            onClick={onKosongkan}
-            data-uji="kosongkan"
-            className="min-h-11 rounded-lg border border-garis bg-tanah-dua px-3 text-sm text-teks-redup transition-[border-color,color] duration-150 hover:border-soga/60 hover:text-teks"
-          >
-            Kosongkan
-          </button>
+            <button
+              type="button"
+              onClick={onKosongkan}
+              data-uji="kosongkan"
+              className="min-h-11 rounded-full border border-garis bg-tanah-dua px-4 text-sm text-teks-redup transition-[border-color,color] duration-150 hover:border-soga/60 hover:text-teks"
+            >
+              Kosongkan
+            </button>
+          </div>
         </div>
       </div>
 
@@ -182,7 +209,7 @@ export default function Sekuen({
         <div className="w-8 shrink-0 text-[11px] font-medium text-teks-redup sm:w-20">
           Riak
         </div>
-        <div className="h-20 flex-1 overflow-hidden rounded-lg border border-garis bg-asap/70">
+        <div className="h-20 flex-1 overflow-hidden rounded-xl border border-garis bg-asap/70">
           <Ruang
             riakRef={riakRef}
             langkahAktif={langkahAktif}
@@ -277,11 +304,11 @@ export default function Sekuen({
                             else baru[i] = menyala ? 0 : 1
                             setNilai(baru)
                           }}
-                          className={`h-11 rounded-md border font-semibold tabular-nums transition-[background-color,border-color,color] duration-100 ${
+                          className={`h-12 rounded-lg border font-semibold tabular-nums transition-[background-color,border-color,color,transform] duration-100 active:translate-y-px ${
                             baris.kunci === 'balungan' ? 'text-sm' : 'text-base leading-none'
                           } ${
                             langkahAktif === i
-                              ? 'border-soga ring-1 ring-soga'
+                              ? 'border-soga ring-2 ring-soga'
                               : offset === 3
                                 ? 'border-garis'
                                 : 'border-garis/80'
