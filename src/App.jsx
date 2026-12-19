@@ -37,7 +37,7 @@ function dariPola(pola) {
 function bacaTemaAwal() {
   if (typeof window === 'undefined') return 'terang'
   const simpan = window.localStorage.getItem('sekar-tema')
-  return simpan === 'gelap' ? 'gelap' : 'terang'
+  return simpan === 'terang' ? 'terang' : 'gelap'
 }
 
 export default function App() {
@@ -69,7 +69,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-tema', tema)
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', tema === 'gelap' ? '#141210' : '#F5F1E8')
+    if (meta) meta.setAttribute('content', tema === 'gelap' ? '#221610' : '#F5F1E8')
     window.localStorage.setItem('sekar-tema', tema)
   }, [tema])
 
@@ -305,15 +305,27 @@ export default function App() {
       </header>
 
       <main id="isi" tabIndex="-1" className="mx-auto max-w-6xl space-y-14 px-4 pb-16 pt-2 sm:space-y-20 sm:px-6">
-        <section aria-labelledby="judul-utama" className="pb-1 pt-10 sm:pt-16">
+        <section aria-labelledby="judul-utama" className="relative pb-1 pt-12 sm:pt-20">
           <p className="label masuk">Studio gamelan · Web Audio</p>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 160 90"
+            className="masuk pointer-events-none absolute right-2 top-4 hidden h-20 w-36 sm:block lg:right-6"
+            style={{ '--jeda': 2 }}
+          >
+            <circle cx="18" cy="22" r="2" fill="var(--sekar-soga)" opacity="0.75" />
+            <circle cx="66" cy="10" r="1.4" fill="var(--sekar-perunggu-tepi)" opacity="0.8" />
+            <circle cx="132" cy="34" r="1.8" fill="var(--sekar-teks)" opacity="0.5" />
+            <circle cx="96" cy="64" r="1.3" fill="var(--sekar-soga)" opacity="0.55" />
+            <circle cx="30" cy="72" r="1.5" fill="var(--sekar-perunggu-tepi)" opacity="0.6" />
+          </svg>
           <div className="mt-5 grid gap-7 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-end lg:gap-12">
             <h1
               id="judul-utama"
-              className="masuk max-w-4xl text-[clamp(2.6rem,7.4vw,5.25rem)] font-semibold leading-[0.94] tracking-[-0.035em]"
+              className="masuk max-w-3xl text-[clamp(3.1rem,8.6vw,6.4rem)] font-semibold leading-[0.9] tracking-[-0.015em]"
               style={{ '--jeda': 1 }}
             >
-              Meja tabuh dan <em className="font-normal italic text-soga">sekuenser</em> gamelan
+              Meja tabuh dan <em className="font-medium italic text-soga">sekuenser</em> gamelan
             </h1>
             <div className="masuk space-y-5 lg:pb-1.5" style={{ '--jeda': 2 }}>
               <p className="max-w-[26rem] text-[0.975rem] leading-relaxed text-teks-redup">
@@ -339,7 +351,7 @@ export default function App() {
           </div>
 
           <dl
-            className="masuk mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-garis bg-garis sm:mt-12 sm:grid-cols-4"
+            className="masuk mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] border border-garis bg-garis sm:mt-14 sm:grid-cols-4"
             style={{ '--jeda': 3 }}
           >
             {[
@@ -361,14 +373,12 @@ export default function App() {
           </dl>
               </section>
 
-        <section id="tabuh" aria-labelledby="tabuh-title" className="space-y-5 border-t border-garis pt-8 sm:pt-10">
-          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-            <div className="space-y-2.5">
-              <h2 id="tabuh-title" className="text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">
-                Meja tabuh
-              </h2>
-            </div>
-            <p className="max-w-xs text-sm leading-relaxed text-teks-redup">
+        <section id="tabuh" aria-labelledby="tabuh-title" className="space-y-6 rounded-[2rem] border border-garis bg-tanah-dua p-5 sm:p-8">
+          <div className="mx-auto max-w-xl space-y-3 text-center">
+            <h2 id="tabuh-title" className="text-4xl font-semibold tracking-[-0.01em] sm:text-5xl">
+              Meja tabuh
+            </h2>
+            <p className="text-sm leading-relaxed text-teks-redup">
               Ketuk bilah, atau tekan angka 1–{n} untuk bilah dari kiri.
             </p>
           </div>
@@ -381,14 +391,12 @@ export default function App() {
           />
         </section>
 
-        <section id="balungan" aria-labelledby="balungan-title" className="space-y-5">
-          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-            <div className="space-y-2.5">
-              <h2 id="balungan-title" className="text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">
-                Balungan 16 langkah
-              </h2>
-            </div>
-            <p className="max-w-xs text-sm leading-relaxed text-teks-redup">
+        <section id="balungan" aria-labelledby="balungan-title" className="space-y-6 rounded-[2rem] border border-garis bg-tanah-dua p-5 sm:p-8">
+          <div className="mx-auto max-w-xl space-y-3 text-center">
+            <h2 id="balungan-title" className="text-4xl font-semibold tracking-[-0.01em] sm:text-5xl">
+              Balungan 16 langkah
+            </h2>
+            <p className="text-sm leading-relaxed text-teks-redup">
               Empat gatra pengiring dengan kepatihan kempul, gong, dan kendhang.
             </p>
           </div>
@@ -419,13 +427,18 @@ export default function App() {
           />
         </section>
 
-        <section id="tentang" aria-labelledby="tentang-title" className="grid gap-8 border-t border-garis pt-8 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] lg:gap-12">
+        <section
+          id="tentang"
+          aria-labelledby="tentang-title"
+          className="blok-krem space-y-8 rounded-[2rem] border border-garis bg-tanah-dua p-6 text-teks sm:p-10"
+        >
+          <div className="mx-auto max-w-xl space-y-3 text-center">
+            <h2 id="tentang-title" className="text-4xl font-semibold tracking-[-0.01em] sm:text-5xl">
+              Laras dan sintesis
+            </h2>
+          </div>
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] lg:gap-12">
           <div className="space-y-4">
-            <div className="space-y-2.5">
-              <h2 id="tentang-title" className="text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">
-                Laras dan sintesis
-              </h2>
-            </div>
             <p className="max-w-2xl text-sm leading-relaxed text-teks-redup">
               Gamelan Jawa tidak memakai jarak rata dua belas seperti piano. Slendro membagi oktaf jadi lima langkah yang hampir setara, berkisar 231 sampai 245 cents. Pelog lain lagi. Tujuh tingkatnya melompat lebar menjelang nada 4 dan 7, jadi sepasang perangkat gamelan sering membawa rasa tala yang agak berbeda walau memakai nama laras yang sama.
             </p>
@@ -434,7 +447,7 @@ export default function App() {
             </p>
           </div>
 
-          <aside className="h-fit rounded-2xl border border-garis bg-tanah-dua p-5 sm:p-6">
+          <aside className="h-fit rounded-[1.75rem] border border-garis bg-tanah-dua p-5 sm:p-6">
             <div className="flex items-baseline justify-between gap-2">
               <h3 className="text-xl font-semibold tracking-[-0.015em] text-teks">
                 Skala {infoLaras.nama}
@@ -490,6 +503,7 @@ export default function App() {
               Nomor nada mengikuti penamaan Jawa, jadi slendro melompati 4.
             </p>
           </aside>
+          </div>
         </section>
       </main>
 
