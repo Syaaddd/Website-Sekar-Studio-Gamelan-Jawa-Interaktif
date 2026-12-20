@@ -63,3 +63,14 @@ Website Sekar adalah studio gamelan Jawa interaktif yang membawakan enam instrum
 - Build terakhir: SUKSES (8/8 test pass)
 - Output: `index-C_X4jyU7.css` (27.15 kB) & `index-C_XwtgWU.js` (248.98 kB)
 - Server lokal: `http://127.0.0.1:5180/` (aktif)
+
+## Ornamen foto
+
+Aset di `public/aset/` (webp, total ~517 KB), sumber Wikimedia Commons, lisensi CC BY-SA 4.0:
+
+- `wayang.webp` (72 KB) — foto wayang kulit oleh FaizAttariqi; kartu hero miring -3 derajat, rasio 4:5, sudut 1.75rem.
+- `saron.webp` (132 KB) — bilah saron oleh Culturehistory; strip penuh lebar di atas seksi Tabuh, filter sepia 0.3.
+- `kendang.webp` (135 KB) — kendang ageng oleh Culturehistory; galeri dua kolom di seksi Laras, sepia 0.25.
+- `slenthem.webp` (179 KB) — slenthem oleh Culturehistory; pasangan kendang di galeri.
+
+Kredit penulis dan lisensi dicantumkan di footer. Foto sengaja diberi `filter: sepia()` agar menyatu dengan palet parchment/espresso.
