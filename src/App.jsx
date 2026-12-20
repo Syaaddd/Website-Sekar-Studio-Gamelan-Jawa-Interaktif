@@ -345,7 +345,8 @@ export default function App() {
             <circle cx="52" cy="86" r="1.6" fill="var(--sekar-perunggu-tepi)" opacity="0.7" />
             <circle cx="176" cy="16" r="1.4" fill="var(--sekar-teks)" opacity="0.4" />
           </svg>
-          <div className="mt-5 grid gap-7 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-end lg:gap-12">
+          <div className="mt-5 grid gap-9 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-center lg:gap-12">
+            <div className="space-y-6">
             <h1
               id="judul-utama"
               className="masuk max-w-3xl text-[clamp(3.1rem,8.6vw,6.4rem)] font-semibold leading-[0.9] tracking-[-0.015em]"
@@ -353,7 +354,7 @@ export default function App() {
             >
               Meja tabuh dan <em className="font-medium italic text-soga">sekuenser</em> gamelan
             </h1>
-            <div className="masuk space-y-5 lg:pb-1.5" style={{ '--jeda': 2 }}>
+            <div className="masuk space-y-5" style={{ '--jeda': 2 }}>
               <p className="max-w-[26rem] text-[0.975rem] leading-relaxed text-teks-redup">
                 Bunyikan enam instrumen sintesis atau susun satu putaran balungan dalam laras slendro dan pelog.
               </p>
@@ -374,6 +375,16 @@ export default function App() {
                 </a>
               </div>
             </div>
+            </div>
+            <figure className="masuk relative mx-auto w-52 sm:w-60 lg:mx-0 lg:justify-self-end" style={{ '--jeda': 3 }}>
+              <img
+                src="/aset/wayang.webp"
+                width="1280"
+                height="853"
+                alt="Dalang memegang wayang kulit di depan layar kelir yang menyala"
+                className="aspect-[4/5] w-full -rotate-3 rounded-[1.75rem] border border-perunggu-tepi/40 object-cover shadow-[0_20px_44px_rgba(0,0,0,0.5)]"
+              />
+            </figure>
           </div>
 
           <dl
@@ -413,6 +424,17 @@ export default function App() {
             ))}
           </div>
         </div>
+
+        <figure data-tampak className="overflow-hidden rounded-[2.5rem] border border-garis">
+          <img
+            src="/aset/saron.webp"
+            width="1280"
+            height="960"
+            alt="Bilah saron berjajar di atas rangka kayu ukir"
+            loading="lazy"
+            className="h-56 w-full object-cover [filter:sepia(0.3)_saturate(0.9)] sm:h-80"
+          />
+        </figure>
 
         <section id="tabuh" aria-labelledby="tabuh-title" data-tampak className="blok-gelap space-y-6 rounded-[2.5rem] border border-garis bg-tanah-dua p-5 text-teks sm:p-8">
           <div className="mx-auto max-w-xl space-y-3 text-center">
@@ -484,6 +506,28 @@ export default function App() {
             <p className="max-w-2xl text-sm leading-relaxed text-teks-redup">
               Gamelan Jawa tidak memakai jarak rata dua belas seperti piano. Slendro membagi oktaf jadi lima langkah yang hampir setara, berkisar 231 sampai 245 cents. Pelog lain lagi. Tujuh tingkatnya melompat lebar menjelang nada 4 dan 7, jadi sepasang perangkat gamelan sering membawa rasa tala yang agak berbeda walau memakai nama laras yang sama.
             </p>
+            <div className="grid grid-cols-2 gap-3">
+              <figure className="overflow-hidden rounded-[1.75rem] border border-garis">
+                <img
+                  src="/aset/kendang.webp"
+                  width="1280"
+                  height="960"
+                  alt="Kendang ageng berukir di atas stand kayu"
+                  loading="lazy"
+                  className="h-40 w-full object-cover [filter:sepia(0.25)] sm:h-56"
+                />
+              </figure>
+              <figure className="overflow-hidden rounded-[1.75rem] border border-garis">
+                <img
+                  src="/aset/slenthem.webp"
+                  width="1280"
+                  height="960"
+                  alt="Slenthem berbilah logam dalam rangka kayu ukir"
+                  loading="lazy"
+                  className="h-40 w-full object-cover [filter:sepia(0.25)] sm:h-56"
+                />
+              </figure>
+            </div>
             <p className="max-w-2xl text-sm leading-relaxed text-teks-redup">
               Semua bunyi lahir langsung di peramban tanpa berkas rekaman. Untuk bilah perunggu dan pencon, osilator sinus menumpuk parsial tak harmonis di atas patokan {NADA_DASAR} Hz, lalu derau pita sempit meniru sentuhan pemukul yang singkat. Kendang memakai sapuan frekuensi membran yang jatuh cepat dalam 120 milidetik, dan seluruh keluaran berbagi ruang gema konvolusi 2,6 detik plus penekan dinamik -14 dB.
             </p>
@@ -551,7 +595,11 @@ export default function App() {
 
       <footer className="border-t border-garis bg-tanah-dua">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-teks-redup sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>Tanpa berkas audio eksternal; sintesis berjalan langsung di Web Audio.</p>
+          <p>
+            Tanpa berkas audio eksternal; sintesis berjalan langsung di Web Audio. Foto wayang oleh
+            FaizAttariqi, foto saron, kendang, dan slenthem oleh Culturehistory, lisensi CC BY-SA 4.0, Wikimedia
+            Commons.
+          </p>
           <p className="font-mono text-[11px] tabular-nums">
             Pintasan: angka 1 sampai {n} menabuh bilah, Spasi memutar atau menghentikan balungan.
           </p>
