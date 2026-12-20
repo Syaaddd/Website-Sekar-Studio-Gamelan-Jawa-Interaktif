@@ -37,7 +37,7 @@ function dariPola(pola) {
 function bacaTemaAwal() {
   if (typeof window === 'undefined') return 'terang'
   const simpan = window.localStorage.getItem('sekar-tema')
-  return simpan === 'terang' ? 'terang' : 'gelap'
+  return simpan === 'gelap' ? 'gelap' : 'terang'
 }
 
 export default function App() {
@@ -69,7 +69,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-tema', tema)
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', tema === 'gelap' ? '#221610' : '#F5F1E8')
+    if (meta) meta.setAttribute('content', tema === 'gelap' ? '#261003' : '#B8A889')
     window.localStorage.setItem('sekar-tema', tema)
   }, [tema])
 
@@ -305,19 +305,23 @@ export default function App() {
       </header>
 
       <main id="isi" tabIndex="-1" className="mx-auto max-w-6xl space-y-14 px-4 pb-16 pt-2 sm:space-y-20 sm:px-6">
-        <section aria-labelledby="judul-utama" className="relative pb-1 pt-12 sm:pt-20">
+        <section
+          aria-labelledby="judul-utama"
+          className="blok-gelap relative rounded-[2.5rem] border border-garis bg-tanah px-5 py-10 text-teks sm:px-10 sm:py-14"
+        >
           <p className="label masuk">Studio gamelan · Web Audio</p>
           <svg
             aria-hidden="true"
-            viewBox="0 0 160 90"
-            className="masuk pointer-events-none absolute right-2 top-4 hidden h-20 w-36 sm:block lg:right-6"
+            viewBox="0 0 200 120"
+            className="masuk pointer-events-none absolute right-4 top-6 hidden h-24 w-44 sm:block lg:right-10"
             style={{ '--jeda': 2 }}
           >
-            <circle cx="18" cy="22" r="2" fill="var(--sekar-soga)" opacity="0.75" />
-            <circle cx="66" cy="10" r="1.4" fill="var(--sekar-perunggu-tepi)" opacity="0.8" />
-            <circle cx="132" cy="34" r="1.8" fill="var(--sekar-teks)" opacity="0.5" />
-            <circle cx="96" cy="64" r="1.3" fill="var(--sekar-soga)" opacity="0.55" />
-            <circle cx="30" cy="72" r="1.5" fill="var(--sekar-perunggu-tepi)" opacity="0.6" />
+            <path d="M24 18 C26 27 29 30 38 32 C29 34 26 37 24 46 C22 37 19 34 10 32 C19 30 22 27 24 18 Z" fill="var(--sekar-soga)" opacity="0.9" />
+            <path d="M92 8 C93.4 14 95 15.6 101 17 C95 18.4 93.4 20 92 26 C90.6 20 89 18.4 83 17 C89 15.6 90.6 14 92 8 Z" fill="var(--sekar-perunggu-tepi)" opacity="0.85" />
+            <path d="M168 44 C169.6 51 171.6 53 178.6 54.6 C171.6 56.2 169.6 58.2 168 65.2 C166.4 58.2 164.4 56.2 157.4 54.6 C164.4 53 166.4 51 168 44 Z" fill="var(--sekar-teks)" opacity="0.55" />
+            <path d="M132 88 C133.2 93 134.4 94.2 139.4 95.4 C134.4 96.6 133.2 97.8 132 102.8 C130.8 97.8 129.6 96.6 124.6 95.4 C129.6 94.2 130.8 93 132 88 Z" fill="var(--sekar-soga)" opacity="0.7" />
+            <circle cx="52" cy="86" r="1.6" fill="var(--sekar-perunggu-tepi)" opacity="0.7" />
+            <circle cx="176" cy="16" r="1.4" fill="var(--sekar-teks)" opacity="0.4" />
           </svg>
           <div className="mt-5 grid gap-7 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-end lg:gap-12">
             <h1
@@ -373,7 +377,7 @@ export default function App() {
           </dl>
               </section>
 
-        <section id="tabuh" aria-labelledby="tabuh-title" className="space-y-6 rounded-[2rem] border border-garis bg-tanah-dua p-5 sm:p-8">
+        <section id="tabuh" aria-labelledby="tabuh-title" className="blok-gelap space-y-6 rounded-[2.5rem] border border-garis bg-tanah-dua p-5 text-teks sm:p-8">
           <div className="mx-auto max-w-xl space-y-3 text-center">
             <h2 id="tabuh-title" className="text-4xl font-semibold tracking-[-0.01em] sm:text-5xl">
               Meja tabuh
@@ -391,7 +395,7 @@ export default function App() {
           />
         </section>
 
-        <section id="balungan" aria-labelledby="balungan-title" className="space-y-6 rounded-[2rem] border border-garis bg-tanah-dua p-5 sm:p-8">
+        <section id="balungan" aria-labelledby="balungan-title" className="blok-gelap space-y-6 rounded-[2.5rem] border border-garis bg-tanah-dua p-5 text-teks sm:p-8">
           <div className="mx-auto max-w-xl space-y-3 text-center">
             <h2 id="balungan-title" className="text-4xl font-semibold tracking-[-0.01em] sm:text-5xl">
               Balungan 16 langkah
@@ -430,7 +434,7 @@ export default function App() {
         <section
           id="tentang"
           aria-labelledby="tentang-title"
-          className="blok-krem space-y-8 rounded-[2rem] border border-garis bg-tanah-dua p-6 text-teks sm:p-10"
+          className="space-y-8 rounded-[2.5rem] border border-garis bg-tanah-dua p-6 text-teks sm:p-10"
         >
           <div className="mx-auto max-w-xl space-y-3 text-center">
             <h2 id="tentang-title" className="text-4xl font-semibold tracking-[-0.01em] sm:text-5xl">

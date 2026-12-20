@@ -17,14 +17,14 @@ Website Sekar adalah studio gamelan Jawa interaktif yang membawakan enam instrum
 **Token Visual**
 
 - Font display: Cormorant Garamond; font sans: IBM Plex Sans; font mono: IBM Plex Mono (Google Fonts, `display=swap`)
-- Palet terang (`[data-tema="terang"]`): `tanah` `#f5f1e8`, `tanah-dua` `#fcfbf7`, `asap` `#e9e3d6`, `garis` `#cec6b6`, `teks` `#1e1a15`, `teks-redup` `#574e44`, `soga` `#a84b32`, `soga-tekan` `#8a3a24`, `soga-lembut` `#f3e3dc`, `di-soga` `#fbf7ef`, `perunggu` `#dfd0aa`, `perunggu-tepi` `#8f6b29`, `perunggu-teks` `#352408`
-- Palet gelap (`[data-tema="gelap"]`, tema bawaan): `tanah` `#221610`, `tanah-dua` `#2b1c14`, `asap` `#372519`, `garis` `#4b3527`, `teks` `#f2e7d3`, `teks-redup` `#c3b39c`, `soga` `#d2785a`, `soga-tekan` `#e08f73`, `soga-lembut` `rgba(210,120,90,.16)`, `di-soga` `#24160f`, `perunggu` `#43301c`, `perunggu-tepi` `#c1934a`, `perunggu-teks` `#f7e9c9`. Kelas `.blok-krem` memakai ulang token terang setempat untuk slab krem di seksi Laras dan sintesis
+- Palet terang (`[data-tema="terang"]`, tema bawaan, parchment): `tanah` `#b8a889`, `tanah-dua` `#c9b99b`, `asap` `#a8997a`, `garis` `#8a7c60`, `teks` `#241003`, `teks-redup` `#4a3a26`, `soga` `#5f2c12`, `soga-tekan` `#4a2010`, `soga-lembut` `#d8c9ab`, `di-soga` `#f4e9d4`, `perunggu` `#d9c49a`, `perunggu-tepi` `#7d5a1f`, `perunggu-teks` `#2b1d05`
+- Palet gelap (`[data-tema="gelap"]`, espresso): `tanah` `#261003`, `tanah-dua` `#32190b`, `asap` `#3f2312`, `garis` `#5a3a22`, `teks` `#efdfc0`, `teks-redup` `#c2b28f`, `soga` `#c08870`, `soga-tekan` `#d59d84`, `soga-lembut` `rgba(192,136,112,.18)`, `di-soga` `#261003`, `perunggu` `#4a2c15`, `perunggu-tepi` `#c1934a`, `perunggu-teks` `#f7e9c9`. Kelas `.blok-gelap` menimpa token (`--sekar-*` dan `--color-*`) untuk panel espresso di halaman parchment: hero, Meja tabuh, Balungan
 - Token riak canvas: `--sekar-riak-grid`, `-gatra`, `-dasar`, `-warna`, `-aktif` per tema
 - Komponen utama: `#atas` (wrapper), `main#isi`, `section[id]` dengan `scroll-margin-top: 5rem`
 - Skip-link: `.lewati-ke-isi` menuju `#isi`
 - Logo: `href="#atas"`
 - Heading per section: "Meja tabuh", "Balungan 16 langkah", "Laras dan sintesis"
-- Kontras terukur (WCAG 2.2 AA): teks/tanah 14,4:1; redup/asap 7,1:1; soga/tanah 5,5:1; di-soga/soga 5,5:1; slab krem teks/krem 14,5:1, redup/krem 7,2:1, soga/krem 5,4:1
+- Kontras terukur (WCAG 2.2 AA): terang teks/tanah 7,8:1; redup/tanah 4,7:1; soga/tanah 5,2:1; di-soga/soga 9,4:1. Panel gelap teks/tanah 13,8:1; redup 8,7:1; soga 6,0:1; di-soga/soga 6,0:1
 
 **Aksesibilitas**
 

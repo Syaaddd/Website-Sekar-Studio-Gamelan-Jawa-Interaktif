@@ -23,79 +23,82 @@
 :root,
 [data-tema="terang"] {
   color-scheme: light;
-  --sekar-tanah: #f5f1e8;
-  --sekar-permukaan: #fcfbf7;
-  --sekar-ceruk: #e9e3d6;
-  --sekar-garis: #cec6b6;
-  --sekar-teks: #1e1a15;
-  --sekar-redup: #574e44;
-  --sekar-soga: #a84b32;
-  --sekar-soga-tekan: #8a3a24;
-  --sekar-soga-lembut: #f3e3dc;
-  --sekar-di-soga: #fbf7ef;
-  --sekar-perunggu: #dfd0aa;
-  --sekar-perunggu-tepi: #8f6b29;
-  --sekar-perunggu-teks: #352408;
-  --sekar-riak-grid: rgba(30, 26, 21, 0.12);
-  --sekar-riak-gatra: rgba(142, 41, 31, 0.36);
-  --sekar-riak-dasar: rgba(30, 26, 21, 0.25);
-  --sekar-riak-warna: 142, 41, 31;
-  --sekar-riak-aktif: rgba(142, 41, 31, 0.11);
+  --sekar-tanah: #b8a889;
+  --sekar-permukaan: #c9b99b;
+  --sekar-ceruk: #a8997a;
+  --sekar-garis: #8a7c60;
+  --sekar-teks: #241003;
+  --sekar-redup: #4a3a26;
+  --sekar-soga: #5f2c12;
+  --sekar-soga-tekan: #4a2010;
+  --sekar-soga-lembut: #d8c9ab;
+  --sekar-di-soga: #f4e9d4;
+  --sekar-perunggu: #d9c49a;
+  --sekar-perunggu-tepi: #7d5a1f;
+  --sekar-perunggu-teks: #2b1d05;
+  --sekar-riak-grid: rgba(36, 16, 3, 0.16);
+  --sekar-riak-gatra: rgba(95, 44, 18, 0.42);
+  --sekar-riak-dasar: rgba(36, 16, 3, 0.3);
+  --sekar-riak-warna: 95, 44, 18;
+  --sekar-riak-aktif: rgba(95, 44, 18, 0.12);
 }
 
 [data-tema="gelap"] {
   color-scheme: dark;
-  --sekar-tanah: #221610;
-  --sekar-permukaan: #2b1c14;
-  --sekar-ceruk: #372519;
-  --sekar-garis: #4b3527;
-  --sekar-teks: #f2e7d3;
-  --sekar-redup: #c3b39c;
-  --sekar-soga: #d2785a;
-  --sekar-soga-tekan: #e08f73;
-  --sekar-soga-lembut: rgba(210, 120, 90, 0.16);
-  --sekar-di-soga: #24160f;
-  --sekar-perunggu: #43301c;
+  --sekar-tanah: #261003;
+  --sekar-permukaan: #32190b;
+  --sekar-ceruk: #3f2312;
+  --sekar-garis: #5a3a22;
+  --sekar-teks: #efdfc0;
+  --sekar-redup: #c2b28f;
+  --sekar-soga: #c08870;
+  --sekar-soga-tekan: #d59d84;
+  --sekar-soga-lembut: rgba(192, 136, 112, 0.18);
+  --sekar-di-soga: #261003;
+  --sekar-perunggu: #4a2c15;
   --sekar-perunggu-tepi: #c1934a;
   --sekar-perunggu-teks: #f7e9c9;
-  --sekar-riak-grid: rgba(242, 231, 211, 0.16);
-  --sekar-riak-gatra: rgba(210, 120, 90, 0.56);
-  --sekar-riak-dasar: rgba(242, 231, 211, 0.32);
-  --sekar-riak-warna: 210, 120, 90;
-  --sekar-riak-aktif: rgba(210, 120, 90, 0.2);
+  --sekar-riak-grid: rgba(239, 223, 192, 0.16);
+  --sekar-riak-gatra: rgba(192, 136, 112, 0.56);
+  --sekar-riak-dasar: rgba(239, 223, 192, 0.32);
+  --sekar-riak-warna: 192, 136, 112;
+  --sekar-riak-aktif: rgba(192, 136, 112, 0.2);
 }
 
-/* Slab krem di tema gelap, memakai ulang token tema terang setempat */
-[data-tema="gelap"] .blok-krem {
-  color-scheme: light;
-  background: #f3ecdd;
-  border-color: #d9cdb8;
-  --sekar-tanah: #f3ecdd;
-  --sekar-permukaan: #fbf7ee;
-  --sekar-ceruk: #e8dfcd;
-  --sekar-garis: #d5c8b2;
-  --sekar-teks: #241a12;
-  --sekar-redup: #5b4a3a;
-  --sekar-soga: #9e4526;
-  --sekar-soga-tekan: #84361c;
-  --sekar-soga-lembut: #f0dfd7;
-  --sekar-di-soga: #fbf7ee;
-  --sekar-perunggu: #e6d5ae;
-  --sekar-perunggu-tepi: #8f6b29;
-  --sekar-perunggu-teks: #352408;
-  --color-tanah: #f3ecdd;
-  --color-tanah-dua: #fbf7ee;
-  --color-asap: #e8dfcd;
-  --color-garis: #d5c8b2;
-  --color-teks: #241a12;
-  --color-teks-redup: #5b4a3a;
-  --color-soga: #9e4526;
-  --color-soga-tekan: #84361c;
-  --color-soga-lembut: #f0dfd7;
-  --color-di-soga: #fbf7ee;
-  --color-perunggu: #e6d5ae;
-  --color-perunggu-tepi: #8f6b29;
-  --color-perunggu-teks: #352408;
+/* Panel espresso di halaman parchment (tema terang), mengikuti blok gelap referensi */
+[data-tema="terang"] .blok-gelap {
+  color-scheme: dark;
+  --sekar-tanah: #261003;
+  --sekar-permukaan: #32190b;
+  --sekar-ceruk: #3f2312;
+  --sekar-garis: #5a3a22;
+  --sekar-teks: #efdfc0;
+  --sekar-redup: #c2b28f;
+  --sekar-soga: #c08870;
+  --sekar-soga-tekan: #d59d84;
+  --sekar-soga-lembut: rgba(192, 136, 112, 0.18);
+  --sekar-di-soga: #261003;
+  --sekar-perunggu: #4a2c15;
+  --sekar-perunggu-tepi: #c1934a;
+  --sekar-perunggu-teks: #f7e9c9;
+  --sekar-riak-grid: rgba(239, 223, 192, 0.16);
+  --sekar-riak-gatra: rgba(192, 136, 112, 0.56);
+  --sekar-riak-dasar: rgba(239, 223, 192, 0.32);
+  --sekar-riak-warna: 192, 136, 112;
+  --sekar-riak-aktif: rgba(192, 136, 112, 0.2);
+  --color-tanah: #261003;
+  --color-tanah-dua: #32190b;
+  --color-asap: #3f2312;
+  --color-garis: #5a3a22;
+  --color-teks: #efdfc0;
+  --color-teks-redup: #c2b28f;
+  --color-soga: #c08870;
+  --color-soga-tekan: #d59d84;
+  --color-soga-lembut: rgba(192, 136, 112, 0.18);
+  --color-di-soga: #261003;
+  --color-perunggu: #4a2c15;
+  --color-perunggu-tepi: #c1934a;
+  --color-perunggu-teks: #f7e9c9;
 }
 
 @layer base {
