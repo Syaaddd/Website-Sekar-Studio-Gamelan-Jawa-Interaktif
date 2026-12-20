@@ -46,7 +46,7 @@ export default function Sekuen({
   }
 
   return (
-    <div className="rounded-[1.75rem] border border-garis bg-tanah p-4 sm:p-6">
+    <div className="rounded-[1.75rem] border border-garis bg-tanah p-4 transition-colors duration-200 hover:border-soga/50 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-b border-garis pb-5">
         <div className="flex flex-wrap items-center gap-3">
           <button

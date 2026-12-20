@@ -86,7 +86,7 @@ export default function Papan({ laras, instrumen, setInstrumen, onTabuh, kilat }
         })}
       </div>
 
-      <div className="rounded-[1.75rem] border border-garis bg-tanah p-4 sm:p-6">
+      <div className="rounded-[1.75rem] border border-garis bg-tanah p-4 transition-colors duration-200 hover:border-soga/50 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-5">
           <div>
             <p className="text-lg font-semibold tracking-[-0.01em] text-teks">{info.nama}</p>

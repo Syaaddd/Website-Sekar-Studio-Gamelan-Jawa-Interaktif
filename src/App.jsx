@@ -73,6 +73,28 @@ export default function App() {
     window.localStorage.setItem('sekar-tema', tema)
   }, [tema])
 
+  useEffect(() => {
+    const bagian = [...document.querySelectorAll('[data-tampak]')]
+    if (!bagian.length) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bagian.forEach((el) => el.classList.add('tampak'))
+      return undefined
+    }
+    const pengamat = new IntersectionObserver(
+      (entri) => {
+        entri.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('tampak')
+            pengamat.unobserve(e.target)
+          }
+        })
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    )
+    bagian.forEach((el) => pengamat.observe(el))
+    return () => pengamat.disconnect()
+  }, [])
+
   const dapatkanMesin = useCallback(() => {
     if (!mesinRef.current) mesinRef.current = buatMesin()
     const m = mesinRef.current
@@ -313,7 +335,7 @@ export default function App() {
           <svg
             aria-hidden="true"
             viewBox="0 0 200 120"
-            className="masuk pointer-events-none absolute right-4 top-6 hidden h-24 w-44 sm:block lg:right-10"
+            className="kilau masuk pointer-events-none absolute right-4 top-6 hidden h-24 w-44 sm:block lg:right-10"
             style={{ '--jeda': 2 }}
           >
             <path d="M24 18 C26 27 29 30 38 32 C29 34 26 37 24 46 C22 37 19 34 10 32 C19 30 22 27 24 18 Z" fill="var(--sekar-soga)" opacity="0.9" />
@@ -377,7 +399,22 @@ export default function App() {
           </dl>
               </section>
 
-        <section id="tabuh" aria-labelledby="tabuh-title" className="blok-gelap space-y-6 rounded-[2.5rem] border border-garis bg-tanah-dua p-5 text-teks sm:p-8">
+        <div className="pita-tumpuk -mx-4 overflow-hidden border-y border-garis py-3 sm:-mx-6" aria-hidden="true">
+          <div className="pita flex w-max">
+            {[0, 1].map((salinan) => (
+              <div key={salinan} className="flex shrink-0 items-center gap-10 pr-10 text-2xl [font-family:var(--font-display)] text-teks-redup italic sm:text-3xl">
+                {['Peking', 'Saron', 'Bonang', 'Kempul', 'Gong', 'Kendhang', 'Slendro', 'Pelog', 'Balungan', 'Gatra'].map((kata) => (
+                  <span key={kata} className="flex shrink-0 items-center gap-10 whitespace-nowrap">
+                    {kata}
+                    <span className="h-1.5 w-1.5 rounded-full bg-soga/50" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <section id="tabuh" aria-labelledby="tabuh-title" data-tampak className="blok-gelap space-y-6 rounded-[2.5rem] border border-garis bg-tanah-dua p-5 text-teks sm:p-8">
           <div className="mx-auto max-w-xl space-y-3 text-center">
             <h2 id="tabuh-title" className="text-4xl font-semibold tracking-[-0.01em] sm:text-5xl">
               Meja tabuh
@@ -395,7 +432,7 @@ export default function App() {
           />
         </section>
 
-        <section id="balungan" aria-labelledby="balungan-title" className="blok-gelap space-y-6 rounded-[2.5rem] border border-garis bg-tanah-dua p-5 text-teks sm:p-8">
+        <section id="balungan" aria-labelledby="balungan-title" data-tampak className="blok-gelap space-y-6 rounded-[2.5rem] border border-garis bg-tanah-dua p-5 text-teks sm:p-8">
           <div className="mx-auto max-w-xl space-y-3 text-center">
             <h2 id="balungan-title" className="text-4xl font-semibold tracking-[-0.01em] sm:text-5xl">
               Balungan 16 langkah
@@ -434,6 +471,7 @@ export default function App() {
         <section
           id="tentang"
           aria-labelledby="tentang-title"
+          data-tampak
           className="space-y-8 rounded-[2.5rem] border border-garis bg-tanah-dua p-6 text-teks sm:p-10"
         >
           <div className="mx-auto max-w-xl space-y-3 text-center">

@@ -13,6 +13,7 @@ Website Sekar adalah studio gamelan Jawa interaktif yang membawakan enam instrum
 - **Larās**: Slendro ([0,231,474,717,955]) dan Pelog ([0,120,258,539,675,785,942])
 - **Visual riak**: Canvas audio-reaktif dengan dua lapisan gradien, mask transparan, inner ring aktif saat `sisa>0.3 && kuat>0.6`
 - **Reduced motion**: Canvas berjalan 4 FPS (`setTimeout 250ms`), CSS `scroll-behavior: smooth` dinonaktifkan saat pengurangan gerak
+- **Lapisan gerak**: kilau bintang empat sudut berdenyut (`.kilau`, 3.9–6.4 detik, jeda bertingkat), pita nama instrumen bergeser 42 detik (`.pita`, lebar dua kali kontainer agar `translateX(-50%)` mulus, tepi dilembutkan `mask-image`), seksi muncul saat masuk viewport (`[data-tampak]` + `IntersectionObserver`, 700 ms), butir kertas `body::after` (feTurbulence SVG, opasitas 0.055). Semua dimatikan pada `prefers-reduced-motion: reduce`
 
 **Token Visual**
 
