@@ -425,7 +425,7 @@ export default function App() {
           </div>
         </div>
 
-        <figure data-tampak className="overflow-hidden rounded-[2.5rem] border border-garis">
+        <figure className="overflow-hidden rounded-[2.5rem] border border-garis">
           <img
             src="/aset/saron.webp"
             width="1280"
