@@ -74,3 +74,9 @@ Aset di `public/aset/` (webp, total ~517 KB), sumber Wikimedia Commons, lisensi 
 - `slenthem.webp` (179 KB) — slenthem oleh Culturehistory; pasangan kendang di galeri.
 
 Kredit penulis dan lisensi dicantumkan di footer. Foto sengaja diberi `filter: sepia()` agar menyatu dengan palet parchment/espresso.
+
+## SEO dan metadata
+
+- `index.html`: OG lengkap (type, url, site_name, locale id_ID, image 1200x630 + alt, twitter summary_large_image), canonical, robots index/follow, JSON-LD WebApplication.
+- `public/og.jpg` (95 KB) hasil crop 1200x630 dari foto wayang, brightness 0.92.
+- Navigasi utama menandai seksi aktif: IntersectionObserver `rootMargin: '-45% 0px -50% 0px'` atas `main section[id]`, tautan aktif dapat `aria-current="location"` plus garis bawah warna soga.
