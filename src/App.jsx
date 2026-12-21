@@ -42,6 +42,7 @@ function bacaTemaAwal() {
 
 export default function App() {
   const [tema, setTema] = useState(bacaTemaAwal)
+  const [bagianAktif, setBagianAktif] = useState('')
   const [laras, setLaras] = useState('slendro')
   const [bpm, setBpm] = useState(88)
   const [balungan, setBalunganNada] = useState(() => dariPola(BALUNGAN.lancaran))
@@ -72,6 +73,20 @@ export default function App() {
     if (meta) meta.setAttribute('content', tema === 'gelap' ? '#261003' : '#B8A889')
     window.localStorage.setItem('sekar-tema', tema)
   }, [tema])
+
+  useEffect(() => {
+    const seksi = [...document.querySelectorAll('main section[id]')]
+    if (!seksi.length) return undefined
+    const pengintai = new IntersectionObserver(
+      (entri) => {
+        const lewat = entri.filter((e) => e.isIntersecting)
+        if (lewat.length) setBagianAktif(`#${lewat[0].target.id}`)
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    seksi.forEach((el) => pengintai.observe(el))
+    return () => pengintai.disconnect()
+  }, [])
 
   useEffect(() => {
     const bagian = [...document.querySelectorAll('[data-tampak]')]
@@ -305,7 +320,10 @@ export default function App() {
               <a
                 key={tautan}
                 href={tautan}
-                className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2 text-xs font-medium text-teks-redup transition-colors duration-150 hover:text-teks sm:px-3 sm:text-sm"
+                aria-current={bagianAktif === tautan ? 'location' : undefined}
+                className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2 text-xs font-medium transition-colors duration-150 hover:text-teks sm:px-3 sm:text-sm ${
+                  bagianAktif === tautan ? 'text-teks underline decoration-soga decoration-2 underline-offset-[6px]' : 'text-teks-redup'
+                }`}
               >
                 {label}
               </a>
