@@ -80,3 +80,12 @@ Kredit penulis dan lisensi dicantumkan di footer. Foto sengaja diberi `filter: s
 - `index.html`: OG lengkap (type, url, site_name, locale id_ID, image 1200x630 + alt, twitter summary_large_image), canonical, robots index/follow, JSON-LD WebApplication.
 - `public/og.jpg` (95 KB) hasil crop 1200x630 dari foto wayang, brightness 0.92.
 - Navigasi utama menandai seksi aktif: IntersectionObserver `rootMargin: '-45% 0px -50% 0px'` atas `main section[id]`, tautan aktif dapat `aria-current="location"` plus garis bawah warna soga.
+
+## Catatan responsif
+
+- Header di bawah 640px membungkus jadi dua baris (logo + tombol tema, lalu tiga tautan nav) supaya tidak ada overflow di 320px; `scroll-margin-top` seksi jadi 7.5rem di mobile, 5rem di sm ke atas.
+- Grid sekuenser: di bawah sm tiap gatra satu baris (4 sel) sehingga lebar sel 35px di 320px; di sm ke atas kembali 4 gatra sejajar (sel ~24px, tinggi 48px).
+- Kontrol segmented Laras dan Pembawa boleh membungkus, tombol `px-3` di mobile.
+- Tombol aksi Acak dan Kosongkan pakai `text-teks`, bukan `text-teks-redup`.
+- Kanvas riak hanya memakai `requestAnimationFrame` saat memutar atau ada riak; saat diam memakai timeout 250ms.
+- `output` tempo terhubung ke slider lewat `id`/`htmlFor`.
