@@ -8,6 +8,15 @@ const JENIS_RIAK = {
 }
 const BAWAAN = { jari: 105, durasi: 1.7 }
 
+// Dipakai hanya kalau token CSS belum terbaca (mis. kanvas di luar dokumen).
+const PALET_CADANGAN = {
+  grid: 'rgba(36,16,3,0.16)',
+  gatra: 'rgba(95,44,18,0.42)',
+  dasar: 'rgba(36,16,3,0.3)',
+  warna: '95,44,18',
+  aktif: 'rgba(95,44,18,0.12)',
+}
+
 export default function Ruang({ riakRef, langkahAktif, tema, balungan, kempul, gong, kendhang }) {
   const kanvasRef = useRef(null)
   const stateRef = useRef({ langkahAktif, balungan, kempul, gong, kendhang })
@@ -17,11 +26,11 @@ export default function Ruang({ riakRef, langkahAktif, tema, balungan, kempul, g
   useEffect(() => {
     const gaya = getComputedStyle(document.documentElement)
     paletRef.current = {
-      grid: gaya.getPropertyValue('--sekar-riak-grid').trim() || 'rgba(21,24,22,0.12)',
-      gatra: gaya.getPropertyValue('--sekar-riak-gatra').trim() || 'rgba(156,47,35,0.34)',
-      dasar: gaya.getPropertyValue('--sekar-riak-dasar').trim() || 'rgba(21,24,22,0.24)',
-      warna: gaya.getPropertyValue('--sekar-riak-warna').trim() || '156,47,35',
-      aktif: gaya.getPropertyValue('--sekar-riak-aktif').trim() || 'rgba(156,47,35,0.12)',
+      grid: gaya.getPropertyValue('--sekar-riak-grid').trim() || PALET_CADANGAN.grid,
+      gatra: gaya.getPropertyValue('--sekar-riak-gatra').trim() || PALET_CADANGAN.gatra,
+      dasar: gaya.getPropertyValue('--sekar-riak-dasar').trim() || PALET_CADANGAN.dasar,
+      warna: gaya.getPropertyValue('--sekar-riak-warna').trim() || PALET_CADANGAN.warna,
+      aktif: gaya.getPropertyValue('--sekar-riak-aktif').trim() || PALET_CADANGAN.aktif,
     }
   }, [tema])
 
@@ -49,15 +58,11 @@ export default function Ruang({ riakRef, langkahAktif, tema, balungan, kempul, g
     pengamat.observe(kanvas)
 
     const gambar = () => {
-      id = kurangiGerak ? setTimeout(gambar, 250) : requestAnimationFrame(gambar)
+      const riakKini = riakRef.current
+      const adaGerak = !kurangiGerak && (riakKini.length > 0 || stateRef.current.langkahAktif >= 0)
+      id = adaGerak ? requestAnimationFrame(gambar) : setTimeout(gambar, 250)
       if (!lebar || !tinggi) return
-      const p = paletRef.current || {
-        grid: 'rgba(21,24,22,0.12)',
-        gatra: 'rgba(156,47,35,0.34)',
-        dasar: 'rgba(21,24,22,0.24)',
-        warna: '156,47,35',
-        aktif: 'rgba(156,47,35,0.12)',
-      }
+      const p = paletRef.current || PALET_CADANGAN
       const kini = performance.now() / 1000
       const dasar = Math.round(tinggi * 0.72)
       const { langkahAktif: langkah, balungan: bal, kempul: kmp, gong: gng, kendhang: kdh } = stateRef.current
@@ -122,7 +127,7 @@ export default function Ruang({ riakRef, langkahAktif, tema, balungan, kempul, g
         gbr.fillRect(langkah * lbr, 4, 2, tinggi - 8)
       }
 
-      const riak = riakRef.current
+      const riak = riakKini
       while (riak.length && kini - riak[0].saatP > 3) riak.shift()
 
       for (const satu of riak) {
@@ -149,8 +154,7 @@ export default function Ruang({ riakRef, langkahAktif, tema, balungan, kempul, g
       }
     }
 
-    if (kurangiGerak) id = setTimeout(gambar, 250)
-    else id = requestAnimationFrame(gambar)
+    id = requestAnimationFrame(gambar)
     return () => {
       clearTimeout(id)
       cancelAnimationFrame(id)

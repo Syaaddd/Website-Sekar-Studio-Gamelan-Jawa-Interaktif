@@ -92,6 +92,7 @@ export default function Sekuen({
         <label className="flex items-center gap-3">
           <span className="text-sm font-medium text-teks-redup">Tempo</span>
           <input
+            id="tempo-balungan"
             type="range"
             min="40"
             max="160"
@@ -101,7 +102,10 @@ export default function Sekuen({
             aria-label="Tempo dalam ketukan per menit"
             className="h-11 w-32 sm:w-40"
           />
-          <output className="w-16 font-mono text-sm font-semibold tabular-nums text-teks">
+          <output
+            htmlFor="tempo-balungan"
+            className="w-16 font-mono text-sm font-semibold tabular-nums text-teks"
+          >
             {bpm} bpm
           </output>
         </label>
@@ -109,9 +113,9 @@ export default function Sekuen({
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
             <span className="font-mono text-[11px] text-teks-redup">Laras</span>
-            <div className="flex items-center gap-1 rounded-full border border-garis bg-asap p-1" role="group" aria-label="Pilih laras">
+            <div className="flex flex-wrap items-center gap-1 rounded-full border border-garis bg-asap p-1" role="group" aria-label="Pilih laras">
               {[
                 ['slendro', 'Slendro'],
                 ['pelog', 'Pelog'],
@@ -134,9 +138,9 @@ export default function Sekuen({
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
             <span className="font-mono text-[11px] text-teks-redup">Pembawa</span>
-            <div className="flex items-center gap-1 rounded-full border border-garis bg-asap p-1" role="group" aria-label="Pilih instrumen pembawa balungan">
+            <div className="flex flex-wrap items-center gap-1 rounded-full border border-garis bg-asap p-1" role="group" aria-label="Pilih instrumen pembawa balungan">
               {[
                 ['peking', 'Peking'],
                 ['saron', 'Saron'],
@@ -148,7 +152,7 @@ export default function Sekuen({
                   onClick={() => setInstrumenBalungan(kunci)}
                   aria-pressed={instrumenBalungan === kunci}
                   data-uji={`bawa-${kunci}`}
-                  className={`min-h-11 rounded-full px-3.5 text-sm font-medium transition-[background-color,color] duration-150 ${
+                  className={`min-h-11 rounded-full px-3 text-sm font-medium transition-[background-color,color] duration-150 sm:px-3.5 ${
                     instrumenBalungan === kunci
                       ? 'bg-soga text-di-soga'
                       : 'text-teks-redup hover:text-teks'
@@ -189,7 +193,7 @@ export default function Sekuen({
               type="button"
               onClick={onAcak}
               data-uji="acak"
-              className="min-h-11 rounded-full border border-garis bg-tanah-dua px-4 text-sm text-teks-redup transition-[border-color,color] duration-150 hover:border-soga/60 hover:text-teks"
+              className="min-h-11 rounded-full border border-garis bg-tanah-dua px-4 text-sm text-teks transition-[border-color,color] duration-150 hover:border-soga/60"
             >
               Acak
             </button>
@@ -197,7 +201,7 @@ export default function Sekuen({
               type="button"
               onClick={onKosongkan}
               data-uji="kosongkan"
-              className="min-h-11 rounded-full border border-garis bg-tanah-dua px-4 text-sm text-teks-redup transition-[border-color,color] duration-150 hover:border-soga/60 hover:text-teks"
+              className="min-h-11 rounded-full border border-garis bg-tanah-dua px-4 text-sm text-teks transition-[border-color,color] duration-150 hover:border-soga/60"
             >
               Kosongkan
             </button>
@@ -223,9 +227,9 @@ export default function Sekuen({
       </div>
 
       <div className="mt-4 space-y-2" data-uji="kisi">
-        <div className="flex items-end gap-2">
+        <div className="hidden items-end gap-2 sm:flex">
           <div className="w-8 shrink-0 sm:w-20" aria-hidden="true" />
-          <div className="grid flex-1 grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-5">
+          <div className="grid flex-1 grid-cols-4 gap-5">
             {GATRA_AWAL.map((awal, gIdx) => (
               <div key={awal} className="space-y-1">
                 <p className="text-[11px] font-medium text-teks-redup">Gatra {gIdx + 1}</p>
@@ -263,9 +267,9 @@ export default function Sekuen({
                 <span className="text-xs font-semibold text-teks sm:hidden">{baris.singkat}</span>
               </div>
 
-              <div className="grid flex-1 grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-5">
+              <div className="grid flex-1 grid-cols-1 gap-1.5 sm:grid-cols-4 sm:gap-5">
                 {GATRA_AWAL.map((awal) => (
-                  <div key={awal} className="grid grid-cols-4 gap-1">
+                  <div key={awal} className="grid grid-cols-4 gap-1.5 sm:gap-1">
                     {[0, 1, 2, 3].map((offset) => {
                       const i = awal + offset
                       const menyala = Boolean(isi[i])

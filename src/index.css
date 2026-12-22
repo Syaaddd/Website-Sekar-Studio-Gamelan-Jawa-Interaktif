@@ -115,7 +115,13 @@
   }
 
   section[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 7.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    section[id] {
+      scroll-margin-top: 5rem;
+    }
   }
 
   .lewati-ke-isi {
