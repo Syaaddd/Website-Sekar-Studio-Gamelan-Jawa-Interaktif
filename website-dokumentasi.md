@@ -89,3 +89,10 @@ Kredit penulis dan lisensi dicantumkan di footer. Foto sengaja diberi `filter: s
 - Tombol aksi Acak dan Kosongkan pakai `text-teks`, bukan `text-teks-redup`.
 - Kanvas riak hanya memakai `requestAnimationFrame` saat memutar atau ada riak; saat diam memakai timeout 250ms.
 - `output` tempo terhubung ke slider lewat `id`/`htmlFor`.
+
+## Skala sel sekuenser
+
+- <640px: 1 gatra per baris, sel 35x48 (320px) sampai 52x48 (390px).
+- 640-1023px: 2 gatra per baris, sel 57x48.
+- >=1024px: 4 gatra per baris, sel ~41-57px.
+- Status `role=status` menampilkan "Kosong, siap diisi" saat semua baris mati; tombol Putar punya `aria-keyshortcuts="Space"`, pad punya `aria-keyshortcuts` angka 1..n.
