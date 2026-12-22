@@ -43,6 +43,7 @@ function bacaTemaAwal() {
 export default function App() {
   const [tema, setTema] = useState(bacaTemaAwal)
   const [bagianAktif, setBagianAktif] = useState('')
+  const [galatBunyi, setGalatBunyi] = useState('')
   const [laras, setLaras] = useState('slendro')
   const [bpm, setBpm] = useState(88)
   const [balungan, setBalunganNada] = useState(() => dariPola(BALUNGAN.lancaran))
@@ -111,7 +112,16 @@ export default function App() {
   }, [])
 
   const dapatkanMesin = useCallback(() => {
-    if (!mesinRef.current) mesinRef.current = buatMesin()
+    if (!mesinRef.current) {
+      try {
+        mesinRef.current = buatMesin()
+      } catch {
+        setGalatBunyi(
+          'Peramban ini belum mendukung Web Audio, jadi bunyi tidak bisa dimainkan. Coba peramban lain.',
+        )
+        return null
+      }
+    }
     const m = mesinRef.current
     if (m.ktx.state === 'suspended') m.ktx.resume()
     return m
@@ -126,6 +136,7 @@ export default function App() {
   const tabuhPad = useCallback(
     (jenis, derajat, kuat = 1, geserPaksa) => {
       const m = dapatkanMesin()
+      if (!m) return
       const n = jumlahNada(polaRef.current.laras)
       const freq = hz(derajat, polaRef.current.laras, NADA_DASAR, INSTRUMEN[jenis].oktaf)
       tabuh(m.ktx, m.induk, jenis, freq, kuat, geserPaksa)
@@ -175,6 +186,10 @@ export default function App() {
   useEffect(() => {
     if (!main) return undefined
     const m = dapatkanMesin()
+    if (!m) {
+      setMain(false)
+      return undefined
+    }
     const langkahDetik = durasiLangkah(bpm)
     let indeks = langkahHentiRef.current
     let waktuBerikut = m.ktx.currentTime + 0.1
@@ -376,6 +391,14 @@ export default function App() {
               <p className="max-w-[26rem] text-[0.975rem] leading-relaxed text-teks-redup">
                 Bunyikan enam instrumen sintesis atau susun satu putaran balungan dalam laras slendro dan pelog.
               </p>
+              {galatBunyi && (
+                <p
+                  role="alert"
+                  className="max-w-[26rem] rounded-xl border border-soga/60 bg-soga-lembut px-3 py-2 text-xs leading-relaxed text-teks"
+                >
+                  {galatBunyi}
+                </p>
+              )}
               <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"

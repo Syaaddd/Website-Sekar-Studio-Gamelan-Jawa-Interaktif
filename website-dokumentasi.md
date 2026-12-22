@@ -96,3 +96,9 @@ Kredit penulis dan lisensi dicantumkan di footer. Foto sengaja diberi `filter: s
 - 640-1023px: 2 gatra per baris, sel 57x48.
 - >=1024px: 4 gatra per baris, sel ~41-57px.
 - Status `role=status` menampilkan "Kosong, siap diisi" saat semua baris mati; tombol Putar punya `aria-keyshortcuts="Space"`, pad punya `aria-keyshortcuts` angka 1..n.
+
+## State galat dan alias token
+
+- `dapatkanMesin()` menangkap kegagalan `AudioContext` (peramban tanpa Web Audio). Pesan muncul sebagai `role=alert` di hero, tombol Putar tidak berjalan, tidak ada crash.
+- Alias semantik `--bg`, `--surface`, `--surface-elevated`, `--border`, `--text`, `--muted`, `--accent` dipetakan ke token `--sekar-*` di `src/index.css`, jadi nama generik dan nama Sekar selalu sinkron.
+- Skeleton tidak dipakai karena halaman tidak mengambil data asinkron.

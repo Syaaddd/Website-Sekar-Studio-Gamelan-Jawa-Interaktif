@@ -43,6 +43,17 @@
   --sekar-riak-aktif: rgba(95, 44, 18, 0.12);
 }
 
+/* Alias semantik: nama umum dipetakan ke token Sekar, jadi tema cukup diatur sekali. */
+:root {
+  --bg: var(--sekar-tanah);
+  --surface: var(--sekar-permukaan);
+  --surface-elevated: var(--sekar-ceruk);
+  --border: var(--sekar-garis);
+  --text: var(--sekar-teks);
+  --muted: var(--sekar-redup);
+  --accent: var(--sekar-soga);
+}
+
 [data-tema="gelap"] {
   color-scheme: dark;
   --sekar-tanah: #261003;
