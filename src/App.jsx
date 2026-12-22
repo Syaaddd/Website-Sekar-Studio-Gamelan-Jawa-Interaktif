@@ -12,6 +12,7 @@ import {
 import { buatMesin, tabuh } from './lib/mesin.js'
 import Papan from './components/Papan.jsx'
 import Sekuen from './components/Sekuen.jsx'
+import Anotasi from './components/Anotasi.jsx'
 
 const LANGKAH = 16
 
@@ -466,16 +467,7 @@ export default function App() {
           </div>
         </div>
 
-        <figure className="overflow-hidden rounded-[2.5rem] border border-garis">
-          <img
-            src="/aset/saron.webp"
-            width="1280"
-            height="960"
-            alt="Bilah saron berjajar di atas rangka kayu ukir"
-            loading="lazy"
-            className="h-56 w-full object-cover [filter:sepia(0.3)_saturate(0.9)] sm:h-80"
-          />
-        </figure>
+        <Anotasi />
 
         <section id="tabuh" aria-labelledby="tabuh-title" data-tampak className="blok-gelap space-y-6 rounded-[2.5rem] border border-garis bg-tanah-dua p-5 text-teks sm:p-8">
           <div className="mx-auto max-w-xl space-y-3 text-center">
@@ -630,6 +622,48 @@ export default function App() {
               Nomor nada mengikuti penamaan Jawa, jadi slendro melompati 4.
             </p>
           </aside>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="penutup-title"
+          className="blok-gelap overflow-hidden rounded-[2.5rem] border border-garis bg-tanah-dua px-5 py-10 text-teks sm:px-10 sm:py-14"
+        >
+          <div className="grid items-center gap-8 sm:grid-cols-[minmax(0,1fr)_11rem]">
+            <div className="space-y-4">
+              <h2
+                id="penutup-title"
+                className="text-4xl font-semibold leading-[1.05] tracking-[-0.01em] sm:text-5xl"
+              >
+                Coba tabuh sendiri
+              </h2>
+              <p className="max-w-[26rem] text-sm leading-relaxed text-teks-redup">
+                Tanpa unduhan, tanpa berkas audio. Semua nada disintesis di peramban, jadi cukup
+                tekan satu bilah untuk mulai, lalu susun balungan di sekuenser.
+              </p>
+              <a
+                href="#tabuh"
+                className="inline-flex min-h-11 items-center rounded-full bg-soga px-6 text-sm font-semibold text-di-soga transition-[background-color,transform] duration-150 hover:bg-soga-tekan active:translate-y-px"
+              >
+                Buka meja tabuh
+              </a>
+            </div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 200 200"
+              className="mx-auto w-40 text-soga sm:w-full"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            >
+              <circle cx="100" cy="100" r="62" />
+              <circle cx="100" cy="100" r="54" opacity="0.6" />
+              <circle cx="100" cy="100" r="22" />
+              <circle cx="100" cy="100" r="8" />
+              <path d="M100 38v14M100 148v14M38 100h14M148 100h14" opacity="0.5" />
+              <path d="M74 168h52M84 160l6 8M116 160l-6 8" opacity="0.7" />
+            </svg>
           </div>
         </section>
       </main>

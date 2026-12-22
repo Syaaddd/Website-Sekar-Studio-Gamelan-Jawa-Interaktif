@@ -102,3 +102,10 @@ Kredit penulis dan lisensi dicantumkan di footer. Foto sengaja diberi `filter: s
 - `dapatkanMesin()` menangkap kegagalan `AudioContext` (peramban tanpa Web Audio). Pesan muncul sebagai `role=alert` di hero, tombol Putar tidak berjalan, tidak ada crash.
 - Alias semantik `--bg`, `--surface`, `--surface-elevated`, `--border`, `--text`, `--muted`, `--accent` dipetakan ke token `--sekar-*` di `src/index.css`, jadi nama generik dan nama Sekar selalu sinkron.
 - Skeleton tidak dipakai karena halaman tidak mengambil data asinkron.
+
+## Anotasi saron dan band penutup
+
+- `src/components/Anotasi.jsx`: foto saron `aspect-[3/2]` (rasio terkunci, no CLS) dengan 3 titik anotasi (Bilah, Rancakan, Sayap) dari `sm` ke atas. Titik `44x44`, `aria-pressed`, `aria-label`, garis 1px soga saat aktif, dan `aria-live="polite"` untuk keterangan.
+- Di bawah `sm` titik disembunyikan (di 320px 44px saling menimpa) dan diganti tiga tombol chip `min-h-11`.
+- Koordinat titik diverifikasi dengan memotong foto asli di koordinat terhitung; crop `3/2` memotong 11,1% atas-bawah dari gambar 4:3.
+- Band penutup `.blok-gelap` berbingkai `border-garis` dengan sketsa garis gong SVG `aria-hidden` (dekoratif, tanpa animasi), CTA "Buka meja tabuh" ke `#tabuh`. Kontras: teks 13,8:1, tombol 6,0:1, tinggi CTA 44px.
