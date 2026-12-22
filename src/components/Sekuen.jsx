@@ -37,6 +37,8 @@ export default function Sekuen({
 }) {
   const n = jumlahNada(laras)
   const nada = LARAS[laras].namaNada
+  const kosong =
+    !balungan.some(Boolean) && !kempul.some(Boolean) && !gong.some(Boolean) && !kendhang.some(Boolean)
 
   const peta = {
     balungan: [balungan, setBalungan],
@@ -53,6 +55,7 @@ export default function Sekuen({
             type="button"
             onClick={() => setMain(!main)}
             aria-pressed={main}
+            aria-keyshortcuts="Space" 
             data-uji="tombol-main"
             className={`inline-flex min-h-11 items-center gap-2.5 rounded-full border px-5 text-sm font-semibold transition-[background-color,color,border-color,transform] duration-150 active:translate-y-px ${
               main
@@ -85,7 +88,9 @@ export default function Sekuen({
               ? `Ketukan ${langkahAktif + 1}/16`
               : main
                 ? 'Berjalan'
-                : 'Siap (Spasi)'}
+                : kosong
+                  ? 'Kosong, siap diisi'
+                  : 'Siap (Spasi)'}
           </p>
         </div>
 
@@ -229,7 +234,7 @@ export default function Sekuen({
       <div className="mt-4 space-y-2" data-uji="kisi">
         <div className="hidden items-end gap-2 sm:flex">
           <div className="w-8 shrink-0 sm:w-20" aria-hidden="true" />
-          <div className="grid flex-1 grid-cols-4 gap-5">
+          <div className="grid flex-1 grid-cols-2 gap-5 lg:grid-cols-4">
             {GATRA_AWAL.map((awal, gIdx) => (
               <div key={awal} className="space-y-1">
                 <p className="text-[11px] font-medium text-teks-redup">Gatra {gIdx + 1}</p>
@@ -267,7 +272,7 @@ export default function Sekuen({
                 <span className="text-xs font-semibold text-teks sm:hidden">{baris.singkat}</span>
               </div>
 
-              <div className="grid flex-1 grid-cols-1 gap-1.5 sm:grid-cols-4 sm:gap-5">
+              <div className="grid flex-1 grid-cols-1 gap-1.5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
                 {GATRA_AWAL.map((awal) => (
                   <div key={awal} className="grid grid-cols-4 gap-1.5 sm:gap-1">
                     {[0, 1, 2, 3].map((offset) => {

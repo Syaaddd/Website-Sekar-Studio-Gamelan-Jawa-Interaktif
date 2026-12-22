@@ -32,6 +32,7 @@ export default function Papan({ laras, instrumen, setInstrumen, onTabuh, kilat }
         type="button"
         onClick={() => onTabuh(instrumen, i)}
         aria-label={label}
+        aria-keyshortcuts={String(i + 1)}
         data-uji={`pad-${i}`}
         style={gayaInline}
         className={`relative flex cursor-pointer flex-col items-center justify-center border transition-[background-color,border-color,color,box-shadow,transform] duration-100 active:translate-y-px ${warnaPad} ${ekstraKelas}`}
